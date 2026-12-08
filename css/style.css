@@ -289,7 +289,7 @@ main > section:not(.hero) { position: relative; z-index: 2; }
 .hero-shade {
   position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background:
-    linear-gradient(90deg, rgba(10,4,2,0.55) 0%, rgba(10,4,2,0.12) 38%, transparent 60%),
+    linear-gradient(90deg, rgba(40,4,2,0.35) 0%, rgba(40,4,2,0.08) 38%, transparent 60%),
     linear-gradient(180deg, rgba(7,6,5,0.35) 0%, transparent 22%, transparent 58%, rgba(7,6,5,0.75) 86%, var(--bg) 100%);
 }
 .hero-shade::after {
@@ -308,7 +308,8 @@ main > section:not(.hero) { position: relative; z-index: 2; }
 .hero-title {
   margin: 20px 0 18px; font-family: var(--display); font-size: clamp(40px, 4.4vw, 68px); font-weight: 400;
   line-height: 0.92; letter-spacing: -0.012em; text-transform: uppercase;
-  text-shadow: 0 0 22px rgba(255,210,170,0.35), 0 0 60px rgba(255,140,60,0.2);
+  /* brilho com drop-shadow no título inteiro: não é cortado pela máscara das letras */
+  filter: drop-shadow(0 0 14px rgba(255,215,180,0.38)) drop-shadow(0 0 40px rgba(255,140,60,0.22));
 }
 /* "vende": serifada gigante, sobe por cima da 2ª linha */
 .hero-title em {
@@ -316,7 +317,7 @@ main > section:not(.hero) { position: relative; z-index: 2; }
   font-family: var(--serif); font-style: italic; font-weight: 400; text-transform: none;
   font-size: 2.5em; line-height: 0.368; letter-spacing: -0.035em; margin-left: 0.02em;
   color: #ff7417;
-  text-shadow: 0 0 18px rgba(255,120,30,0.55), 0 0 60px rgba(255,90,10,0.45), 0 10px 30px rgba(60,10,0,0.35);
+  text-shadow: 0 0 16px rgba(255,140,50,0.55), 0 6px 26px rgba(70,6,0,0.6), 0 0 70px rgba(120,15,0,0.45);
 }
 .hero-title em .wd { overflow: visible; padding: 0; margin: 0; }
 .hero-title em .ch {

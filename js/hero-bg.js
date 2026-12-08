@@ -50,26 +50,25 @@
       vec2 w = vec2(fbm(q * 1.4 + uTime * 0.03), fbm(q * 1.4 - uTime * 0.025 + 5.2));
       float n = fbm(q * 1.1 + 1.6 * w + m * 0.3) - 0.5;
 
-      // Base sólida e saturada, como o fundo original da foto:
-      // laranja forte à esquerda/centro, vermelho à direita, cantos escuros
-      vec2 lp = vec2(-0.30, -0.05) + m * 0.10;
-      float key = exp(-dot(p - lp, p - lp) * 1.35);
-      float side = smoothstep(-0.2, 0.9, p.x - m.x * 0.08);
-      vec3 orange = vec3(1.0, 0.43, 0.04);
-      vec3 red    = vec3(0.86, 0.16, 0.06);
-      vec3 deep   = vec3(0.30, 0.04, 0.015);
-      vec3 col = mix(orange, red, side);
-      col = mix(deep, col, clamp(0.25 + key * 0.95 + (1.0 - side) * 0.15, 0.0, 1.0));
-      col = mix(col, vec3(1.0, 0.62, 0.22), key * key * 0.35);   // miolo mais quente
+      // Base sólida e saturada (cores tiradas do fundo original da foto):
+      // vermelho vivo no geral, foco laranja quente atrás/à esquerda de você
+      vec2 lp = vec2(-0.30, -0.14) + m * 0.10;
+      vec2 dl = (p - lp) * vec2(0.85, 1.0);
+      float hot = exp(-dot(dl, dl) * 3.4);
+      vec3 red    = vec3(0.90, 0.07, 0.03);
+      vec3 orange = vec3(1.0, 0.36, 0.0);
+      vec3 core   = vec3(1.0, 0.50, 0.04);
+      vec3 col = mix(red, orange, smoothstep(0.05, 0.9, hot));
+      col = mix(col, core, pow(hot, 3.0) * 0.35);
 
       // Textura sutil girando (±7%)
-      col *= 1.0 + n * (0.14 + uEnergy * 0.08);
+      col *= 1.0 + n * (0.10 + uEnergy * 0.06);
 
       // Brilho que segue o cursor
       col += vec3(1.0, 0.5, 0.15) * exp(-length(p - m * vec2(0.9, 0.5)) * 3.0) * (0.06 + 0.16 * uEnergy);
 
       // Vinheta + grão
-      col *= mix(0.35, 1.0, smoothstep(1.35, 0.35, length(p * vec2(0.75, 1.0))));
+      col *= mix(0.42, 1.0, smoothstep(1.4, 0.45, length((p - vec2(0.05, -0.05)) * vec2(0.72, 1.0))));
       col += (hash(gl_FragCoord.xy + fract(uTime) * 91.7) - 0.5) * 0.025;
 
       gl_FragColor = vec4(max(col, 0.0), 1.0);
