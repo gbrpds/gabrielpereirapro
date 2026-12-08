@@ -308,14 +308,15 @@ main > section:not(.hero) { position: relative; z-index: 2; }
 .hero-title {
   margin: 20px 0 18px; font-family: var(--display); font-size: clamp(40px, 4.4vw, 68px); font-weight: 400;
   line-height: 0.92; letter-spacing: -0.012em; text-transform: uppercase;
+  text-shadow: 0 0 22px rgba(255,210,170,0.35), 0 0 60px rgba(255,140,60,0.2);
 }
 /* "vende": serifada gigante, sobe por cima da 2ª linha */
 .hero-title em {
   display: inline-block; position: relative; z-index: 1;
   font-family: var(--serif); font-style: italic; font-weight: 400; text-transform: none;
   font-size: 2.5em; line-height: 0.368; letter-spacing: -0.035em; margin-left: 0.02em;
-  color: var(--o-200);
-  text-shadow: 0 0 40px rgba(249,115,22,0.35), 0 10px 30px rgba(0,0,0,0.35);
+  color: #ff7417;
+  text-shadow: 0 0 18px rgba(255,120,30,0.55), 0 0 60px rgba(255,90,10,0.45), 0 10px 30px rgba(60,10,0,0.35);
 }
 .hero-title em .wd { overflow: visible; padding: 0; margin: 0; }
 .hero-title em .ch {
@@ -325,10 +326,11 @@ main > section:not(.hero) { position: relative; z-index: 2; }
   transition-delay: calc(var(--base, 0s) + 0.55s + (var(--i) - 27) * 70ms);
 }
 .is-ready .hero-title em .ch { transform: none; filter: none; opacity: 1; }
+.hero-sub, .hero-note, .hero .eyebrow { text-shadow: 0 0 14px rgba(255,200,160,0.3); }
 .hero-sub { max-width: 280px; font-size: 15px; line-height: 1.6; color: rgba(255,255,255,0.86); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
 .hero-bottom { align-self: flex-end; text-align: right; max-width: 760px; }
-.hero-mark { font-family: var(--display); font-size: clamp(56px, 7.2vw, 116px); font-weight: 400; line-height: 0.86; letter-spacing: -0.012em; }
+.hero-mark { filter: drop-shadow(0 0 18px rgba(255,210,170,0.35)) drop-shadow(0 0 50px rgba(255,130,50,0.22)); font-family: var(--display); font-size: clamp(56px, 7.2vw, 116px); font-weight: 400; line-height: 0.86; letter-spacing: -0.012em; }
 .hero-mark .ch, .hero-mark:not(.is-split) {
   background: linear-gradient(180deg, #fff 30%, rgba(255,226,200,0.82) 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;

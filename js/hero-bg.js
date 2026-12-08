@@ -46,32 +46,31 @@
       float swirl = uSpin + (1.4 + uEnergy * 2.5) * exp(-r * 1.8);
       vec2 q = rot(swirl) * d;
 
-      // Fumaça com distorção de domínio
-      vec2 w = vec2(fbm(q * 1.7 + uTime * 0.04), fbm(q * 1.7 - uTime * 0.035 + 5.2));
-      float n = fbm(q * 1.25 + 2.2 * w + m * 0.35);
+      // Textura bem leve (só modula o tom, não desenha fumaça)
+      vec2 w = vec2(fbm(q * 1.4 + uTime * 0.03), fbm(q * 1.4 - uTime * 0.025 + 5.2));
+      float n = fbm(q * 1.1 + 1.6 * w + m * 0.3) - 0.5;
 
-      // Paleta: preto → vinho → laranja → âmbar
-      vec3 col = mix(vec3(0.025, 0.010, 0.006), vec3(0.42, 0.06, 0.015), smoothstep(0.18, 0.62, n));
-      col = mix(col, vec3(0.98, 0.36, 0.05), smoothstep(0.46, 0.86, n));
-      col = mix(col, vec3(1.0, 0.72, 0.38), smoothstep(0.78, 1.05, n) * 0.55);
+      // Base sólida e saturada, como o fundo original da foto:
+      // laranja forte à esquerda/centro, vermelho à direita, cantos escuros
+      vec2 lp = vec2(-0.30, -0.05) + m * 0.10;
+      float key = exp(-dot(p - lp, p - lp) * 1.35);
+      float side = smoothstep(-0.2, 0.9, p.x - m.x * 0.08);
+      vec3 orange = vec3(1.0, 0.43, 0.04);
+      vec3 red    = vec3(0.86, 0.16, 0.06);
+      vec3 deep   = vec3(0.30, 0.04, 0.015);
+      vec3 col = mix(orange, red, side);
+      col = mix(deep, col, clamp(0.25 + key * 0.95 + (1.0 - side) * 0.15, 0.0, 1.0));
+      col = mix(col, vec3(1.0, 0.62, 0.22), key * key * 0.35);   // miolo mais quente
 
-      // Luz principal (como na foto: quente à esquerda, vermelho à direita)
-      vec2 lp = vec2(-0.32, -0.02) + m * 0.12;
-      float key = exp(-dot(p - lp, p - lp) * 1.9);
-      col *= 0.5 + 1.4 * key;
-      col += vec3(0.55, 0.08, 0.03) * exp(-length(p - vec2(0.75, 0.25) - m * 0.1) * 2.2) * 0.55;
-
-      // Raios finos girando (textura)
-      float a = atan(q.y, q.x);
-      float rays = pow(0.5 + 0.5 * sin(a * 7.0 + n * 7.0 - uSpin * 2.0), 10.0);
-      col += vec3(1.0, 0.55, 0.2) * rays * 0.10 * exp(-r * 1.3) * (0.6 + uEnergy);
+      // Textura sutil girando (±7%)
+      col *= 1.0 + n * (0.14 + uEnergy * 0.08);
 
       // Brilho que segue o cursor
-      col += vec3(1.0, 0.45, 0.12) * exp(-length(p - m * vec2(0.9, 0.5)) * 3.2) * (0.10 + 0.25 * uEnergy);
+      col += vec3(1.0, 0.5, 0.15) * exp(-length(p - m * vec2(0.9, 0.5)) * 3.0) * (0.06 + 0.16 * uEnergy);
 
       // Vinheta + grão
-      col *= smoothstep(1.45, 0.15, length(p * vec2(0.78, 1.0)));
-      col += (hash(gl_FragCoord.xy + fract(uTime) * 91.7) - 0.5) * 0.045;
+      col *= mix(0.35, 1.0, smoothstep(1.35, 0.35, length(p * vec2(0.75, 1.0))));
+      col += (hash(gl_FragCoord.xy + fract(uTime) * 91.7) - 0.5) * 0.025;
 
       gl_FragColor = vec4(max(col, 0.0), 1.0);
     }`;
