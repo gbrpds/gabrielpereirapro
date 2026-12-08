@@ -145,27 +145,191 @@
     $$('.client').forEach((c) => cspy.observe(c));
   }
 
+  /* ── Split de texto ──────────────────────────────────── */
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Quebra o texto em palavras (e letras, se pedido), mantendo <br> e <em>
+  const split = (el, mode) => {
+    let i = 0;
+    const walk = (node) => {
+      [...node.childNodes].forEach((n) => {
+        if (n.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach((w) => {
+            if (!w) return;
+            if (/^\s+$/.test(w)) { frag.append(' '); return; }
+            const wd = document.createElement('span');
+            if (mode === 'chars') {
+              wd.className = 'wd';
+              [...w].forEach((c) => {
+                const ch = document.createElement('span');
+                ch.className = 'ch'; ch.textContent = c; ch.style.setProperty('--i', i++);
+                wd.append(ch);
+              });
+            } else if (mode === 'words') {
+              wd.className = 'wd';
+              const wi = document.createElement('span');
+              wi.className = 'wi'; wi.textContent = w; wi.style.setProperty('--i', i++);
+              wd.append(wi);
+            } else {
+              wd.className = 'sw'; wd.textContent = w;
+            }
+            frag.append(wd);
+          });
+          n.replaceWith(frag);
+        } else if (n.nodeType === 1 && n.tagName !== 'BR') {
+          n.classList.add('is-split');
+          walk(n);
+        }
+      });
+    };
+    walk(el);
+    el.classList.add('is-split');
+  };
+  $$('[data-chars]').forEach((el) => {
+    el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
+    split(el, 'chars');
+    el.style.setProperty('--base', (el.dataset.chars || 0) + 's');
+  });
+  $$('[data-words]').forEach((el) => split(el, 'words'));
+  $$('[data-scrub]').forEach((el) => split(el, 'scrub'));
+
   /* ── Reveal ──────────────────────────────────────────── */
   const io = new IntersectionObserver((entries) => {
-    entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('revealed'); io.unobserve(en.target); } });
+    entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      en.target.classList.add(en.target.hasAttribute('data-words') ? 'in' : 'revealed');
+      io.unobserve(en.target);
+    });
   }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-  $$('[data-reveal]').forEach((el) => io.observe(el));
+  $$('[data-reveal], [data-words]').forEach((el) => io.observe(el));
 
-  /* ── Brilho do cursor ────────────────────────────────── */
+  /* ── Scroll suave ────────────────────────────────────── */
+  const lenis = window.Lenis && !reduce ? new Lenis({ lerp: 0.085, wheelMultiplier: 0.95 }) : null;
+  const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const id = a.getAttribute('href').slice(1);
+    const el = id && document.getElementById(id);
+    if (!el) return;
+    e.preventDefault();
+    const target = id === 'inicio' ? 0 : el;
+    if (lenis) lenis.scrollTo(target, { duration: 1.8, easing: easeInOut });
+    else if (target === 0) scrollTo({ top: 0, behavior: 'smooth' });
+    else el.scrollIntoView({ behavior: 'smooth' });
+  });
+
+  /* ── Hero interativo + transições por scroll ─────────── */
+  const hero = $('#inicio');
+  const about = $('#sobre');
+  const cta = $('#contato');
+  const services = $('#servicos');
+  const statement = $('[data-scrub]');
+  const words = statement ? $$('.sw', statement) : [];
   const glow = $('.cursor-glow');
-  if (matchMedia('(pointer: fine)').matches) {
-    let x = 0, y = 0, tx = 0, ty = 0, raf;
+  const fine = matchMedia('(pointer: fine)').matches;
+
+  let mx = 0, my = 0, tmx = 0, tmy = 0;                          // cursor normalizado (-1..1)
+  let lx = innerWidth / 2, ly = innerHeight * 0.4, tlx = lx, tly = ly; // cursor em px
+  let gx = lx, gy = ly;
+
+  if (fine && !reduce) {
     addEventListener('mousemove', (e) => {
-      tx = e.clientX; ty = e.clientY;
+      tmx = (e.clientX / innerWidth) * 2 - 1;
+      tmy = (e.clientY / innerHeight) * 2 - 1;
+      tlx = e.clientX; tly = e.clientY;
       document.body.classList.add('has-cursor');
-      if (!raf) raf = requestAnimationFrame(tick);
     }, { passive: true });
-    function tick() {
-      x += (tx - x) * 0.12; y += (ty - y) * 0.12;
-      glow.style.transform = `translate(${x}px, ${y}px)`;
-      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.5 ? requestAnimationFrame(tick) : null;
-    }
+  } else if (!reduce) {
+    // Celular: a inclinação do aparelho mexe a cena
+    addEventListener('deviceorientation', (e) => {
+      if (e.gamma == null) return;
+      tmx = Math.max(-1, Math.min(1, e.gamma / 25));
+      tmy = Math.max(-1, Math.min(1, (e.beta - 45) / 25));
+    }, { passive: true });
   }
+
+  const clamp01 = (v) => Math.max(0, Math.min(1, v));
+  // 0 quando o topo da seção entra pela base da tela, 1 quando sobe até "stop" da altura
+  const enter = (el, stop) => clamp01((innerHeight - el.getBoundingClientRect().top) / (innerHeight * (1 - stop)));
+  const through = (el) => {
+    const r = el.getBoundingClientRect();
+    return clamp01((innerHeight - r.top) / (innerHeight + r.height));
+  };
+
+  const loop = (t) => {
+    if (lenis) lenis.raf(t);
+
+    mx += (tmx - mx) * 0.06; my += (tmy - my) * 0.06;
+    lx += (tlx - lx) * 0.1; ly += (tly - ly) * 0.1;
+
+    const hp = clamp01(scrollY / innerHeight);
+    if (hp < 1) {
+      hero.style.setProperty('--mx', mx.toFixed(4));
+      hero.style.setProperty('--my', my.toFixed(4));
+      hero.style.setProperty('--lx', lx.toFixed(1) + 'px');
+      hero.style.setProperty('--ly', ly.toFixed(1) + 'px');
+    }
+    hero.style.setProperty('--hp', hp.toFixed(4));
+
+    if (!reduce) {
+      about.style.setProperty('--ap', enter(about, 0.25).toFixed(4));
+      cta.style.setProperty('--cp', enter(cta, 0.3).toFixed(4));
+      cta.style.setProperty('--cw', through(cta).toFixed(4));
+      services.style.setProperty('--sp', through(services).toFixed(4));
+      if (words.length) {
+        const r = statement.getBoundingClientRect();
+        const n = clamp01((innerHeight * 0.85 - r.top) / (innerHeight * 0.55)) * words.length;
+        words.forEach((w, i) => w.style.setProperty('--o', (0.16 + 0.84 * clamp01(n - i)).toFixed(3)));
+      }
+    }
+
+    if (glow && fine) {
+      gx += (tlx - gx) * 0.12; gy += (tly - gy) * 0.12;
+      glow.style.transform = `translate3d(${gx}px, ${gy}px, 0)`;
+    }
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+
+  /* ── Preloader ───────────────────────────────────────── */
+  const loader = $('#loader');
+  const count = $('#loaderCount');
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  scrollTo(0, 0);
+  if (lenis) lenis.stop();
+
+  const MIN = reduce ? 300 : 2200;
+  const t0 = performance.now();
+  let loaded = false, p = 0;
+  const img = $('#heroImg');
+  const imgReady = img.complete ? Promise.resolve() : new Promise((r) => { img.onload = img.onerror = r; });
+  Promise.race([
+    Promise.all([imgReady, document.fonts ? document.fonts.ready : null]),
+    new Promise((r) => setTimeout(r, 6000)),
+  ]).then(() => { loaded = true; });
+
+  const finish = () => {
+    loader.classList.add('done');
+    setTimeout(() => {
+      loader.classList.add('out');
+      document.body.classList.remove('is-loading');
+      document.body.classList.add('is-ready');
+      if (lenis) lenis.start();
+      setTimeout(() => { loader.hidden = true; }, 1400);
+    }, reduce ? 0 : 380);
+  };
+  const tickLoader = (now) => {
+    const time = clamp01((now - t0) / MIN);
+    const target = loaded ? time : Math.min(time, 0.86);
+    p += (target - p) * 0.08;
+    if (target >= 1 && p > 0.995) p = 1;
+    loader.style.setProperty('--p', p.toFixed(4));
+    count.textContent = String(Math.round(p * 100)).padStart(3, '0');
+    if (p >= 1) finish(); else requestAnimationFrame(tickLoader);
+  };
+  requestAnimationFrame(tickLoader);
 
   $('#year').textContent = new Date().getFullYear();
 })();

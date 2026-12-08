@@ -12,7 +12,20 @@
   <link rel="preload" as="image" href="assets/img/gabriel-hero.webp">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="is-loading">
+
+  <!-- ═══════════ PRELOADER ═══════════ -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-glow"></div>
+    <div class="loader-logo">
+      <span class="loader-base">GABRIEL<sup>©</sup></span>
+      <span class="loader-fill">GABRIEL<sup>©</sup></span>
+    </div>
+    <div class="loader-meta">
+      <span>Editor de vídeo · Motion · Design</span>
+      <span class="loader-count" id="loaderCount">000</span>
+    </div>
+  </div>
 
   <div class="grain" aria-hidden="true"></div>
   <div class="cursor-glow" aria-hidden="true"></div>
@@ -50,24 +63,34 @@
     <!-- ═══════════ 01 · HERO ═══════════ -->
     <section class="hero" id="inicio">
       <div class="hero-media" aria-hidden="true">
-        <img src="assets/img/gabriel-hero.webp" srcset="assets/img/gabriel-hero-sm.webp 1000w, assets/img/gabriel-hero.webp 2000w" sizes="100vw" alt="">
+        <div class="hero-media-inner">
+          <img id="heroImg" src="assets/img/gabriel-hero.webp" srcset="assets/img/gabriel-hero-sm.webp 1000w, assets/img/gabriel-hero.webp 2000w" sizes="100vw" alt="">
+        </div>
+      </div>
+      <div class="hero-leaks" aria-hidden="true">
+        <i class="leak leak-1"></i>
+        <i class="leak leak-2"></i>
+        <i class="leak leak-3"></i>
+        <i class="leak leak-streak"></i>
+        <i class="leak-light"></i>
       </div>
       <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-dim" aria-hidden="true"></div>
 
       <div class="hero-inner">
-        <div class="hero-top" data-reveal>
-          <p class="eyebrow">Editor de vídeo · Motion · Design</p>
-          <h1 class="hero-title">Conteúdo que<br>prende. Design<br>que <em>vende.</em></h1>
-          <p class="hero-sub">Do primeiro frame ao clique final, eu crio vídeos e peças que fazem sua marca ser lembrada.</p>
-          <div class="hero-actions">
+        <div class="hero-top">
+          <p class="eyebrow h-in" style="--d:.15s">Editor de vídeo · Motion · Design</p>
+          <h1 class="hero-title" data-chars="0.25">Conteúdo que<br>prende. Design<br>que <em>vende.</em></h1>
+          <p class="hero-sub h-in" style="--d:.85s">Do primeiro frame ao clique final, eu crio vídeos e peças que fazem sua marca ser lembrada.</p>
+          <div class="hero-actions h-in" style="--d:1s">
             <a href="#contato" class="btn btn-light">Solicitar orçamento <span class="btn-ico btn-ico--accent"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5 4h7v7"/></svg></span></a>
             <a href="#portfolio" class="btn btn-ghost">Ver portfólio</a>
           </div>
         </div>
 
-        <div class="hero-bottom" data-reveal>
-          <h2 class="hero-mark">GABRIEL<br>PEREIRA</h2>
-          <p class="hero-note">Sem templates. Cada projeto nasce da essência da sua marca, pensado para criar uma presença impossível de confundir.</p>
+        <div class="hero-bottom">
+          <h2 class="hero-mark" data-chars="0.55">GABRIEL<br>PEREIRA</h2>
+          <p class="hero-note h-in" style="--d:1.15s">Sem templates. Cada projeto nasce da essência da sua marca, pensado para criar uma presença impossível de confundir.</p>
         </div>
       </div>
 
@@ -79,7 +102,7 @@
         <div class="section-head" data-reveal>
           <div class="section-head-l">
             <span class="kicker"><svg viewBox="0 0 16 16" class="kicker-ico"><path d="M8 1 15 8 8 15 1 8Z"/></svg>Portfólio</span>
-            <h2 class="section-title">Projetos por <em>cliente</em></h2>
+            <h2 class="section-title" data-words>Projetos por <em>cliente</em></h2>
           </div>
           <p class="section-lead">Marcas e criadores que confiaram no meu trabalho, dos maiores parceiros aos projetos mais recentes.</p>
         </div>
@@ -95,7 +118,7 @@
       <div class="container services-grid">
         <div class="services-aside" data-reveal>
           <span class="kicker"><svg viewBox="0 0 16 16" class="kicker-ico"><path d="M8 1 15 8 8 15 1 8Z"/></svg>Serviços</span>
-          <h2 class="section-title">O que eu<br><em>faço</em> por você</h2>
+          <h2 class="section-title" data-words>O que eu<br><em>faço</em> por você</h2>
           <p class="section-lead">Um só parceiro para o vídeo, o design e a página que converte. Tudo com a mesma linguagem visual.</p>
           <a href="#contato" class="btn btn-ghost">Montar um pacote <span class="btn-ico"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5 4h7v7"/></svg></span></a>
         </div>
@@ -158,7 +181,7 @@
       <div class="container about-inner">
         <div class="about-head" data-reveal>
           <span class="kicker"><svg viewBox="0 0 16 16" class="kicker-ico"><path d="M8 1 15 8 8 15 1 8Z"/></svg>Sobre mim</span>
-          <p class="about-statement">Eu sou o <strong>Gabriel Pereira</strong>, editor de vídeo e designer. Corto com precisão, desenho com intenção e entrego <span>uma marca que fala alto enquanto o processo fica leve pra você.</span></p>
+          <p class="about-statement" data-scrub>Eu sou o <strong>Gabriel Pereira</strong>, editor de vídeo e designer. Corto com precisão, desenho com intenção e entrego <span>uma marca que fala alto enquanto o processo fica leve pra você.</span></p>
         </div>
 
         <div class="about-cards">
@@ -218,7 +241,7 @@
 
       <div class="container cta-inner">
         <div class="cta-head" data-reveal>
-          <h2 class="cta-title">Vamos criar algo<br>que <em>ninguém esquece.</em></h2>
+          <h2 class="cta-title" data-words>Vamos criar algo<br>que <em>ninguém esquece.</em></h2>
           <a href="https://wa.me/5500000000000" target="_blank" rel="noopener" class="btn btn-dark">Iniciar um projeto <span class="btn-ico btn-ico--accent"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5 4h7v7"/></svg></span></a>
         </div>
 
@@ -270,6 +293,7 @@
     </div>
   </div>
 
+  <script src="js/vendor/lenis.min.js"></script>
   <script src="js/projects.js"></script>
   <script src="js/main.js"></script>
 </body>
