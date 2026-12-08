@@ -327,17 +327,17 @@
     loader.classList.add('done');
     if (reduce) { open(); loader.hidden = true; return; }
     setTimeout(() => {
-      const logo = $('.loader-logo', loader);
-      const fill = $('#loaderFill');
-      const lr = logo.getBoundingClientRect();
-      const range = document.createRange();
-      range.setStart(fill.firstChild, 4); range.setEnd(fill.firstChild, 5); // "I" de GABRIEL
-      const ir = range.getBoundingClientRect();
-      const ox = ir.left + ir.width / 2 - lr.left;
-      const oy = ir.top + ir.height * 0.52 - lr.top;
-      const stem = Math.max(ir.width * 0.42, 4);
-      logo.style.transformOrigin = `${ox}px ${oy}px`;
-      loader.style.setProperty('--zoom', Math.ceil((Math.max(innerWidth, innerHeight) * 2.4) / stem));
+      // Calcula o ponto do zoom (centro do "I"); se falhar, usa o centro do logo
+      try {
+        const logo = $('.loader-logo', loader);
+        const lr = logo.getBoundingClientRect();
+        const ir = ($('.loader-i', loader) || logo).getBoundingClientRect();
+        const ox = ir.left + ir.width / 2 - lr.left;
+        const oy = ir.top + ir.height * 0.52 - lr.top;
+        const stem = Math.max(ir.width * 0.42, 4);
+        logo.style.transformOrigin = `${ox}px ${oy}px`;
+        loader.style.setProperty('--zoom', Math.min(Math.ceil((Math.max(innerWidth, innerHeight) * 2.4) / stem), 400));
+      } catch (err) { console.warn(err); }
       loader.classList.add('reveal');
       open();
       setTimeout(() => loader.classList.add('gone'), 1900);

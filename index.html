@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" translate="no">
 <head>
   <meta charset="UTF-8">
+  <meta name="google" content="notranslate">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gabriel Pereira · Editor de vídeo & Designer</title>
   <meta name="description" content="Edição de vídeo, motion design, design gráfico e landing pages para marcas e criadores que querem ser lembrados.">
@@ -15,11 +16,11 @@
 <body class="is-loading">
 
   <!-- ═══════════ PRELOADER ═══════════ -->
-  <div class="loader" id="loader" aria-hidden="true">
+  <div class="loader notranslate" id="loader" aria-hidden="true" translate="no">
     <div class="loader-glow"></div>
     <div class="loader-logo">
       <span class="loader-base">GABRIEL<sup>©</sup></span>
-      <span class="loader-fill" id="loaderFill">GABRIEL<sup>©</sup></span>
+      <span class="loader-fill" id="loaderFill">GABR<span class="loader-i">I</span>EL<sup>©</sup></span>
     </div>
     <div class="loader-meta">
       <span>Editor de vídeo · Motion · Design</span>
@@ -301,6 +302,16 @@
     </div>
   </div>
 
+  <!-- Segurança: se algo falhar, o site abre mesmo assim -->
+  <script>
+    setTimeout(function () {
+      if (document.body.classList.contains('is-ready')) return;
+      document.body.classList.remove('is-loading');
+      document.body.classList.add('is-ready');
+      var l = document.getElementById('loader');
+      if (l) l.hidden = true;
+    }, 12000);
+  </script>
   <script src="js/vendor/lenis.min.js"></script>
   <script src="js/projects.js"></script>
   <script src="js/main.js"></script>
