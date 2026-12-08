@@ -29,6 +29,7 @@
   </div>
 
   <div class="grain" aria-hidden="true"></div>
+  <div class="page-curtain" aria-hidden="true"></div>
   <div class="cursor-glow" aria-hidden="true"></div>
 
   <!-- ═══════════ NAV ═══════════ -->
@@ -116,13 +117,19 @@
         <div class="section-head" data-reveal>
           <div class="section-head-l">
             <span class="kicker"><svg viewBox="0 0 16 16" class="kicker-ico"><path d="M8 1 15 8 8 15 1 8Z"/></svg>Portfólio</span>
-            <h2 class="section-title" data-words>Projetos por <em>cliente</em></h2>
+            <h2 class="section-title" data-words>Marcas que <em>confiaram</em></h2>
           </div>
-          <p class="section-lead">Marcas e criadores que confiaram no meu trabalho, dos maiores parceiros aos projetos mais recentes.</p>
+          <p class="section-lead">Clique em um cliente para ver os vídeos e materiais que eu produzi para ele.</p>
         </div>
 
-        <div class="client-tabs" id="clientTabs" data-reveal></div>
-        <div class="clients" id="clients"></div>
+        <div class="featured" id="featured"></div>
+
+        <div class="others" id="othersBlock">
+          <div class="others-head" data-reveal>
+            <span class="kicker"><svg viewBox="0 0 16 16" class="kicker-ico"><path d="M8 1 15 8 8 15 1 8Z"/></svg>Outros clientes</span>
+          </div>
+          <div class="work-grid" id="clientGrid"></div>
+        </div>
       </div>
     </section>
 
@@ -298,14 +305,6 @@
     </section>
 
   </main>
-
-  <!-- Player (YouTube) -->
-  <div class="player" id="player" aria-hidden="true">
-    <div class="player-box">
-      <button class="player-close" aria-label="Fechar"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
-      <div class="player-frame" id="playerFrame"></div>
-    </div>
-  </div>
 
   <!-- Segurança: se algo falhar, o site abre mesmo assim -->
   <script>

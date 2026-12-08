@@ -7,99 +7,65 @@
   const PLAY = '<svg viewBox="0 0 16 16"><path d="M5 3.5v9l7-4.5z" fill="currentColor" stroke="none"/></svg>';
 
   /* ── Portfólio ───────────────────────────────────────── */
-  const data = window.PORTFOLIO || [];
-  const tabs = $('#clientTabs');
-  const list = $('#clients');
-  let ph = 0;
+  // Destaques (featured) viram banners horizontais; os demais, cards 3:4.
+  // Cada um leva à página do case: projeto.html?c=slug
+  const clients = window.CLIENTS || [];
+  const featured = clients.filter((c) => c.featured);
+  const others = clients.filter((c) => !c.featured);
+  const matCount = (c) => (c.reels?.length || 0) + (c.videos?.length || 0) + (c.designs?.length || 0);
+  const caseUrl = (c) => `projeto.html?c=${encodeURIComponent(c.slug)}`;
 
-  data.forEach((client, i) => {
-    const id = 'cliente-' + (i + 1);
-    const n = client.projects?.length || 0;
-
-    tabs.insertAdjacentHTML('beforeend',
-      `<a href="#${id}" class="client-tab${i === 0 ? ' is-active' : ''}" data-client="${id}">${esc(client.name)} <small>${pad(n)}</small></a>`);
-
-    const cards = (client.projects || []).map((p) => {
-      const media = p.thumb
-        ? `<img src="${esc(p.thumb)}" alt="${esc(p.title)}" loading="lazy">`
-        : `<div class="work-ph ph-${(ph++ % 6) + 1}" data-type="${esc(p.type || '')}"></div>`;
-      const vid = p.video ? `<video src="${esc(p.video)}" muted loop playsinline preload="none"></video>` : '';
-      const playable = p.youtube || p.video;
-      const attrs = [
-        p.youtube ? `data-youtube="${esc(p.youtube)}"` : '',
-        p.video ? `data-video="${esc(p.video)}"` : '',
-        p.link ? `data-link="${esc(p.link)}"` : '',
-        p.vertical ? 'data-vertical' : '',
-      ].join(' ');
-      const sub = [p.type, p.year].filter(Boolean).map(esc).join(' · ');
-      return `
-        <button class="work" type="button" ${attrs}>
-          <div class="work-thumb">${media}${vid}${playable ? `<span class="work-play">${PLAY}</span>` : ''}</div>
-          <div class="work-info">
-            <div><h4 class="work-title">${esc(p.title)}</h4><p class="work-sub">${sub}</p></div>
-            <span class="work-arrow">${ARROW}</span>
+  const featEl = $('#featured');
+  featured.forEach((c, i) => {
+    const media = c.cover
+      ? `<img src="${esc(c.cover)}" alt="${esc(c.name)}" loading="lazy">`
+      : `<div class="feat-ph feat-ph--${(i % 2) + 1}"><span>${esc(c.name)}</span></div>`;
+    featEl.insertAdjacentHTML('beforeend', `
+      <a class="feat" href="${caseUrl(c)}" data-reveal data-case>
+        <div class="feat-media">${media}${c.logo ? `<img class="feat-logo" src="${esc(c.logo)}" alt="">` : ''}</div>
+        <div class="feat-info">
+          <div class="feat-l">
+            <span class="feat-kicker">${pad(i + 1)} · Case em destaque</span>
+            <h3 class="feat-name">${esc(c.name)}</h3>
+            <p class="feat-niche">${esc(c.niche || '')}</p>
           </div>
-        </button>`;
-    }).join('');
-
-    list.insertAdjacentHTML('beforeend', `
-      <article class="client" id="${id}">
-        <header class="client-head" data-reveal>
-          <span class="client-idx">${pad(i + 1)}</span>
-          <h3 class="client-name">${esc(client.name)}</h3>
-          <div class="client-meta">
-            ${client.segment ? `<span class="chip">${esc(client.segment)}</span>` : ''}
-            ${client.since ? `<span class="chip">${esc(client.since)}</span>` : ''}
-            <span class="chip chip--accent">${pad(n)} projeto${n === 1 ? '' : 's'}</span>
+          <div class="feat-r">
+            <span class="chip">${esc(c.category || '')}</span>
+            <span class="chip chip--accent">${pad(matCount(c))} materiais</span>
+            <span class="btn btn-light btn-sm">Ver case <span class="btn-ico btn-ico--accent">${ARROW}</span></span>
           </div>
-        </header>
-        <div class="work-grid">${cards}</div>
-      </article>`);
+        </div>
+      </a>`);
   });
 
-  if (data.length < 2) tabs.remove();
-
-  // Revela os cards em cascata
-  $$('.work-grid').forEach((g) => $$('.work', g).forEach((w, i) => {
-    w.setAttribute('data-reveal', '');
-    w.style.transitionDelay = `${Math.min(i, 6) * 70}ms`;
-  }));
-
-  // Vídeo no hover
-  $$('.work video').forEach((v) => {
-    const card = v.closest('.work');
-    v.addEventListener('canplay', () => v.classList.add('ready'), { once: true });
-    card.addEventListener('mouseenter', () => { v.preload = 'auto'; v.play().catch(() => {}); });
-    card.addEventListener('mouseleave', () => { v.pause(); v.currentTime = 0; });
+  const gridEl = $('#clientGrid');
+  others.forEach((c, i) => {
+    const img = c.coverCard || c.cover;
+    const media = img
+      ? `<img src="${esc(img)}" alt="${esc(c.name)}" loading="lazy">`
+      : `<div class="work-ph ph-${(i % 6) + 1}" data-type="${esc(c.name)}"></div>`;
+    gridEl.insertAdjacentHTML('beforeend', `
+      <a class="work" href="${caseUrl(c)}" data-case style="transition-delay:${Math.min(i, 6) * 70}ms" data-reveal>
+        <div class="work-thumb">${media}</div>
+        <div class="work-info">
+          <div><h4 class="work-title">${esc(c.name)}</h4><p class="work-sub">${esc(c.niche || '')}</p></div>
+          <span class="work-arrow">${ARROW}</span>
+        </div>
+      </a>`);
   });
+  if (!others.length) $('#othersBlock')?.remove();
 
-  // Clique: YouTube / vídeo / link
-  const player = $('#player');
-  const frame = $('#playerFrame');
-  const openPlayer = (html, vertical) => {
-    frame.innerHTML = html;
-    frame.classList.toggle('is-vertical', !!vertical);
-    player.classList.add('open');
-    player.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-  };
-  const closePlayer = () => {
-    player.classList.remove('open');
-    player.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-    setTimeout(() => (frame.innerHTML = ''), 400);
-  };
-  list.addEventListener('click', (e) => {
-    const w = e.target.closest('.work');
-    if (!w) return;
-    const { youtube, video, link } = w.dataset;
-    const vertical = w.hasAttribute('data-vertical');
-    if (youtube) openPlayer(`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(youtube)}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`, vertical);
-    else if (video) openPlayer(`<video src="${esc(video)}" controls autoplay playsinline></video>`, vertical);
-    else if (link) window.open(link, '_blank', 'noopener');
+  // Transição de página: cortina laranja antes de abrir o case
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[data-case]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    e.preventDefault();
+    sessionStorage.setItem('introSeen', '1');
+    document.body.classList.add('is-leaving');
+    setTimeout(() => { location.href = a.href; }, 650);
   });
-  player.addEventListener('click', (e) => { if (e.target === player || e.target.closest('.player-close')) closePlayer(); });
-  addEventListener('keydown', (e) => { if (e.key === 'Escape' && player.classList.contains('open')) closePlayer(); });
+  addEventListener('pageshow', (e) => { if (e.persisted) document.body.classList.remove('is-leaving'); });
 
   /* ── Nav ─────────────────────────────────────────────── */
   const nav = $('#nav');
@@ -128,22 +94,6 @@
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
   ['inicio', 'portfolio', 'servicos', 'sobre', 'contato'].forEach((id) => { const el = document.getElementById(id); if (el) spy.observe(el); });
-
-  // Cliente ativo nas abas
-  if (tabs.isConnected) {
-    const tabEls = $$('.client-tab', tabs);
-    const cspy = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        if (!en.isIntersecting) return;
-        tabEls.forEach((t) => {
-          const on = t.dataset.client === en.target.id;
-          t.classList.toggle('is-active', on);
-          if (on) tabs.scrollTo({ left: t.offsetLeft - 6, behavior: 'smooth' });
-        });
-      });
-    }, { rootMargin: '-40% 0px -55% 0px' });
-    $$('.client').forEach((c) => cspy.observe(c));
-  }
 
   /* ── Split de texto ──────────────────────────────────── */
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -358,7 +308,16 @@
     count.textContent = String(Math.round(p * 100)).padStart(3, '0');
     if (p >= 1) finish(); else requestAnimationFrame(tickLoader);
   };
-  requestAnimationFrame(tickLoader);
+  // Voltando de um case (ex.: index.html#portfolio): sem tela de carregamento
+  const target = location.hash && document.getElementById(location.hash.slice(1));
+  if (sessionStorage.getItem('introSeen') && target) {
+    loader.hidden = true;
+    open();
+    document.documentElement.classList.add('is-returning');
+    requestAnimationFrame(() => (lenis ? lenis.scrollTo(target, { immediate: true, force: true }) : target.scrollIntoView()));
+  } else {
+    requestAnimationFrame(tickLoader);
+  }
 
   $('#year').textContent = new Date().getFullYear();
 })();
