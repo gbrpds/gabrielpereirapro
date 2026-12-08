@@ -76,7 +76,12 @@
       <!-- Você, recortado, em outra camada de profundidade -->
       <div class="hero-media" aria-hidden="true">
         <div class="hero-media-inner">
-          <img id="heroImg" src="assets/img/gabriel-cutout.webp" srcset="assets/img/gabriel-cutout-sm.webp 1400w, assets/img/gabriel-cutout.webp 2800w" sizes="100vw" alt="">
+          <div class="hero-person">
+            <img id="heroImg" src="assets/img/gabriel-cutout.webp" srcset="assets/img/gabriel-cutout-sm.webp 1400w, assets/img/gabriel-cutout.webp 2800w" sizes="100vw" alt="">
+            <!-- tom do ambiente sobre você + luz do fundo vazando nas bordas (light wrap) -->
+            <div class="hero-tint"></div>
+            <div class="hero-wrap"></div>
+          </div>
         </div>
       </div>
       <div class="hero-leaks hero-leaks--front" aria-hidden="true">

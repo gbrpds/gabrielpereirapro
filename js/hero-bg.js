@@ -69,7 +69,7 @@
 
       // Vinheta + grão
       col *= mix(0.42, 1.0, smoothstep(1.4, 0.45, length((p - vec2(0.05, -0.05)) * vec2(0.72, 1.0))));
-      col += (hash(gl_FragCoord.xy + fract(uTime) * 91.7) - 0.5) * 0.025;
+      col += (hash(gl_FragCoord.xy + fract(uTime) * 91.7) - 0.5) * 0.06;
 
       gl_FragColor = vec4(max(col, 0.0), 1.0);
     }`;
