@@ -99,12 +99,14 @@
 
   // Meia resolução: o efeito é suave, então fica leve sem perder qualidade
   const resize = () => {
-    const scale = Math.min(devicePixelRatio || 1, 2) * 0.5;
+    // celular: resolução menor (o efeito é desfocado, não se nota)
+    const scale = coarse ? 0.6 : Math.min(devicePixelRatio || 1, 2) * 0.5;
     const w = Math.max(1, Math.round(canvas.clientWidth * scale));
     const h = Math.max(1, Math.round(canvas.clientHeight * scale));
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); }
   };
-  addEventListener('resize', resize);
+  const coarse = matchMedia('(pointer: coarse)').matches;
+  if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas); else addEventListener('resize', resize);
   resize();
 
   let spin = 0, energy = 0, last = performance.now(), shown = false;
@@ -113,12 +115,13 @@
     requestAnimationFrame(draw);
     const s = window.heroState || { mx: 0, my: 0, speed: 0, hp: 0 };
     if (s.hp >= 1 || document.hidden) { last = now; return; }
+    // celular: 30 quadros por segundo bastam e poupam bateria
+    if (coarse && now - last < 30) return;
     const dt = Math.min((now - last) / 1000, 0.05);
     last = now;
     energy += (Math.min(s.speed * 6, 1.4) - energy) * 0.05;
     spin += dt * (0.07 + energy * 0.9);
 
-    resize();
     gl.uniform2f(uRes, canvas.width, canvas.height);
     gl.uniform1f(uTime, (now - t0) / 1000);
     gl.uniform1f(uSpin, spin);

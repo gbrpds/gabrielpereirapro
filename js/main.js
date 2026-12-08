@@ -12,12 +12,15 @@
   const clients = window.CLIENTS || [];
   const featured = clients.filter((c) => c.featured);
   const others = clients.filter((c) => !c.featured);
+  // Imagens locais (assets/) têm uma versão leve "-sm.webp" para telas pequenas
+  const srcset = (u, ws, wl, sizes) => /^assets\/.+\.webp$/.test(u)
+    ? ` srcset="${esc(u.replace(/\.webp$/, '-sm.webp'))} ${ws}w, ${esc(u)} ${wl}w" sizes="${sizes}" onerror="this.onerror=null;this.removeAttribute('srcset')"` : '';
   const caseUrl = (c) => `projeto.html?c=${encodeURIComponent(c.slug)}`;
 
   const featEl = $('#featured');
   featured.forEach((c, i) => {
     const media = c.cover
-      ? `<img src="${esc(c.cover)}" alt="${esc(c.name)}" loading="lazy">`
+      ? `<img src="${esc(c.cover)}"${srcset(c.cover, 960, 1915, '(max-width: 900px) 100vw, 1200px')} alt="${esc(c.name)}" loading="lazy" decoding="async">`
       : `<div class="feat-ph feat-ph--${(i % 2) + 1}"><span>${esc(c.name)}</span></div>`;
     featEl.insertAdjacentHTML('beforeend', `
       <a class="feat" href="${caseUrl(c)}" data-reveal data-case>
@@ -38,7 +41,7 @@
   others.forEach((c, i) => {
     const img = c.coverCard || c.cover;
     const media = img
-      ? `<img src="${esc(img)}" alt="${esc(c.name)}" loading="lazy">`
+      ? `<img src="${esc(img)}"${srcset(img, 640, 1080, '(max-width: 720px) 50vw, (max-width: 1100px) 33vw, 400px')} alt="${esc(c.name)}" loading="lazy" decoding="async">`
       : `<div class="work-ph ph-${(i % 6) + 1}" data-type="${esc(c.name)}"></div>`;
     gridEl.insertAdjacentHTML('beforeend', `
       <a class="work" href="${caseUrl(c)}" data-case style="transition-delay:${Math.min(i, 6) * 70}ms" data-reveal>
@@ -206,6 +209,14 @@
     return clamp01((innerHeight - r.top) / (innerHeight + r.height));
   };
 
+  // Só escreve no estilo quando o valor muda (evita recalcular a página à toa)
+  const memo = new WeakMap();
+  const setVar = (el, k, v) => {
+    let m = memo.get(el); if (!m) memo.set(el, (m = {}));
+    if (m[k] !== v) { m[k] = v; el.style.setProperty(k, v); }
+  };
+  let heroHidden = false;
+
   const loop = (t) => {
     if (lenis) lenis.raf(t);
 
@@ -215,41 +226,51 @@
     pmx = tmx; pmy = tmy;
     lx += (tlx - lx) * 0.1; ly += (tly - ly) * 0.1;
 
-    const hp = clamp01(scrollY / innerHeight);
-    if (hp < 1) {
-      hero.style.setProperty('--mx', mx.toFixed(4));
-      hero.style.setProperty('--my', my.toFixed(4));
-      hero.style.setProperty('--lx', lx.toFixed(1) + 'px');
-      hero.style.setProperty('--ly', ly.toFixed(1) + 'px');
+    // 1) Leituras de layout primeiro (sem misturar com escritas)
+    const vh = innerHeight;
+    const hp = clamp01(scrollY / vh);
+    let ap, cp, cw, sp, n;
+    if (!reduce) {
+      ap = enter(about, 0.25); cp = enter(cta, 0.3); cw = through(cta); sp = through(services);
+      if (words.length) {
+        const r = statement.getBoundingClientRect();
+        n = clamp01((vh * 0.85 - r.top) / (vh * 0.55)) * words.length;
+      }
     }
-    hero.style.setProperty('--hp', hp.toFixed(4));
+
+    // 2) Escritas
+    if (hp < 1) {
+      setVar(hero, '--mx', mx.toFixed(3));
+      setVar(hero, '--my', my.toFixed(3));
+      setVar(hero, '--lx', lx.toFixed(0) + 'px');
+      setVar(hero, '--ly', ly.toFixed(0) + 'px');
+      setVar(hero, '--hp', hp.toFixed(4));
+      // texto do início: só pixels inteiros, senão a fonte fica borrada
+      setVar(hero, '--tx', Math.round(mx * 10) + 'px');
+      setVar(hero, '--ty', Math.round(my * 7 - hp * vh * 0.14) + 'px');
+    } else {
+      setVar(hero, '--hp', '1.0000');
+    }
     // fora da tela, o início some de vez: nada dele aparece por trás das outras seções
-    hero.style.visibility = hp >= 1 ? 'hidden' : '';
-    // texto do início: só pixels inteiros, senão a fonte fica borrada
-    hero.style.setProperty('--tx', Math.round(mx * 10) + 'px');
-    hero.style.setProperty('--ty', Math.round(my * 7 - hp * innerHeight * 0.14) + 'px');
+    if ((hp >= 1) !== heroHidden) { heroHidden = hp >= 1; hero.style.visibility = heroHidden ? 'hidden' : ''; }
     Object.assign(window.heroState, { mx, my, speed, hp });
 
     if (!reduce) {
-      about.style.setProperty('--ap', enter(about, 0.25).toFixed(4));
-      cta.style.setProperty('--cp', enter(cta, 0.3).toFixed(4));
-      cta.style.setProperty('--cw', through(cta).toFixed(4));
-      services.style.setProperty('--sp', through(services).toFixed(4));
-      if (words.length) {
-        const r = statement.getBoundingClientRect();
-        const n = clamp01((innerHeight * 0.85 - r.top) / (innerHeight * 0.55)) * words.length;
-        words.forEach((w, i) => w.style.setProperty('--o', (0.16 + 0.84 * clamp01(n - i)).toFixed(3)));
-      }
+      setVar(about, '--ap', ap.toFixed(4));
+      setVar(cta, '--cp', cp.toFixed(4));
+      setVar(cta, '--cw', cw.toFixed(4));
+      setVar(services, '--sp', sp.toFixed(4));
+      if (words.length) words.forEach((w, i) => setVar(w, '--o', (0.16 + 0.84 * clamp01(n - i)).toFixed(2)));
     }
 
     if (glow && fine) {
       gx += (tlx - gx) * 0.12; gy += (tly - gy) * 0.12;
-      glow.style.transform = `translate3d(${gx}px, ${gy}px, 0)`;
+      const g = `translate3d(${gx.toFixed(0)}px, ${gy.toFixed(0)}px, 0)`;
+      if (glow._t !== g) { glow._t = g; glow.style.transform = g; }
     }
     requestAnimationFrame(loop);
   };
   requestAnimationFrame(loop);
-
   /* ── Preloader ───────────────────────────────────────── */
   const loader = $('#loader');
   const count = $('#loaderCount');
@@ -257,14 +278,14 @@
   scrollTo(0, 0);
   if (lenis) lenis.stop();
 
-  const MIN = reduce ? 300 : 3800;
+  const MIN = reduce ? 300 : 1600;
   const t0 = performance.now();
   let loaded = false, p = 0;
   const img = $('#heroImg');
   const imgReady = img.complete ? Promise.resolve() : new Promise((r) => { img.onload = img.onerror = r; });
   Promise.race([
     Promise.all([imgReady, document.fonts ? document.fonts.ready : null]),
-    new Promise((r) => setTimeout(r, 6000)),
+    new Promise((r) => setTimeout(r, 3000)),
   ]).then(() => { loaded = true; });
 
   // Abertura: o logo vira uma janela (multiply: branco = transparente)
@@ -291,14 +312,14 @@
       } catch (err) { console.warn(err); }
       loader.classList.add('reveal');
       open();
-      setTimeout(() => loader.classList.add('gone'), 1900);
-      setTimeout(() => { loader.hidden = true; }, 2500);
-    }, 650);
+      setTimeout(() => loader.classList.add('gone'), 950);
+      setTimeout(() => { loader.hidden = true; }, 1250);
+    }, 325);
   };
   const tickLoader = (now) => {
     const time = clamp01((now - t0) / MIN);
     const target = loaded ? time : Math.min(time, 0.86);
-    p += (target - p) * 0.08;
+    p += (target - p) * 0.16;
     if (target >= 1 && p > 0.995) p = 1;
     loader.style.setProperty('--p', p.toFixed(4));
     count.textContent = String(Math.round(p * 100)).padStart(3, '0');

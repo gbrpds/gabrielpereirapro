@@ -7,10 +7,11 @@
   <title>Gabriel Pereira · Editor de vídeo & Designer</title>
   <meta name="description" content="Edição de vídeo, motion design, design gráfico e landing pages para marcas e criadores que querem ser lembrados.">
   <meta name="theme-color" content="#080808">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/img/gabriel-hero.webp">
+  <link rel="preload" as="image" href="assets/img/gabriel-cutout.webp" imagesrcset="assets/img/gabriel-cutout-sm.webp 1400w, assets/img/gabriel-cutout.webp 2800w" imagesizes="100vw" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/img/gabriel-hero.webp" imagesrcset="assets/img/gabriel-hero-sm.webp 1000w, assets/img/gabriel-hero.webp 2000w" imagesizes="100vw">
+  <link rel="preload" href="assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="is-loading">
@@ -78,7 +79,7 @@
       <div class="hero-media" aria-hidden="true">
         <div class="hero-media-inner">
           <div class="hero-person">
-            <img id="heroImg" src="assets/img/gabriel-cutout.webp" srcset="assets/img/gabriel-cutout-sm.webp 1400w, assets/img/gabriel-cutout.webp 2800w" sizes="100vw" alt="">
+            <img id="heroImg" fetchpriority="high" decoding="async" src="assets/img/gabriel-cutout.webp" srcset="assets/img/gabriel-cutout-sm.webp 1400w, assets/img/gabriel-cutout.webp 2800w" sizes="100vw" alt="">
             <!-- tom do ambiente sobre você + luz do fundo vazando nas bordas (light wrap) -->
             <div class="hero-tint"></div>
             <div class="hero-wrap"></div>
@@ -271,7 +272,7 @@
               <span class="nav-status nav-status--flat"><i class="dot"></i>Agenda aberta para novos projetos</span>
             </div>
             <div class="footer-col">
-              <h4>Serviços</h4>
+              <h3>Serviços</h3>
               <a href="#servicos">Reels &amp; Shorts</a>
               <a href="#servicos">YouTube &amp; Vídeos longos</a>
               <a href="#servicos">Motion &amp; VFX</a>
@@ -279,14 +280,14 @@
               <a href="#servicos">Landing pages</a>
             </div>
             <div class="footer-col">
-              <h4>Navegação</h4>
+              <h3>Navegação</h3>
               <a href="#inicio">Início</a>
               <a href="#portfolio">Portfólio</a>
               <a href="#servicos">Serviços</a>
               <a href="#sobre">Sobre</a>
             </div>
             <div class="footer-col">
-              <h4>Contato</h4>
+              <h3>Contato</h3>
               <a href="https://wa.me/5500000000000" target="_blank" rel="noopener">WhatsApp</a>
               <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a>
               <a href="https://youtube.com/" target="_blank" rel="noopener">YouTube</a>
@@ -311,7 +312,7 @@
       document.body.classList.add('is-ready');
       var l = document.getElementById('loader');
       if (l) l.hidden = true;
-    }, 12000);
+    }, 6000);
   </script>
   <script src="js/vendor/lenis.min.js"></script>
   <script src="js/projects.js"></script>

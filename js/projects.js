@@ -18,6 +18,8 @@
      cover     Banner/foto do cliente. Ideal: 2520×1080 (21:9) para os
                destaques; 1200×1600 (3:4) para os demais. Sem imagem,
                aparece um degradê laranja com o nome.
+               Dica: salve também uma versão menor com "-sm" no nome
+               (ex.: byd-sm.webp) para o site carregar rápido no celular.
      coverCard (opcional) Imagem 3:4 só para o card, se for diferente
      logo      (opcional) Logo em PNG/SVG claro, aparece sobre o banner
      hero      (opcional) Imagem do topo da página do case (senão usa cover)
