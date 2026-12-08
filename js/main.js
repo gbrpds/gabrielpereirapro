@@ -233,6 +233,8 @@
   let mx = 0, my = 0, tmx = 0, tmy = 0;                          // cursor normalizado (-1..1)
   let lx = innerWidth / 2, ly = innerHeight * 0.4, tlx = lx, tly = ly; // cursor em px
   let gx = lx, gy = ly;
+  let pmx = 0, pmy = 0, speed = 0;
+  window.heroState = { mx: 0, my: 0, speed: 0, hp: 0 };
 
   if (fine && !reduce) {
     addEventListener('mousemove', (e) => {
@@ -262,6 +264,9 @@
     if (lenis) lenis.raf(t);
 
     mx += (tmx - mx) * 0.06; my += (tmy - my) * 0.06;
+    // velocidade do cursor (alimenta o giro do fundo)
+    speed += (Math.hypot(tmx - pmx, tmy - pmy) - speed) * 0.2;
+    pmx = tmx; pmy = tmy;
     lx += (tlx - lx) * 0.1; ly += (tly - ly) * 0.1;
 
     const hp = clamp01(scrollY / innerHeight);
@@ -272,6 +277,7 @@
       hero.style.setProperty('--ly', ly.toFixed(1) + 'px');
     }
     hero.style.setProperty('--hp', hp.toFixed(4));
+    Object.assign(window.heroState, { mx, my, speed, hp });
 
     if (!reduce) {
       about.style.setProperty('--ap', enter(about, 0.25).toFixed(4));
@@ -300,7 +306,7 @@
   scrollTo(0, 0);
   if (lenis) lenis.stop();
 
-  const MIN = reduce ? 300 : 2200;
+  const MIN = reduce ? 300 : 3800;
   const t0 = performance.now();
   let loaded = false, p = 0;
   const img = $('#heroImg');
@@ -310,15 +316,33 @@
     new Promise((r) => setTimeout(r, 6000)),
   ]).then(() => { loaded = true; });
 
+  // Abertura: o logo vira uma janela (multiply: branco = transparente)
+  // e dá um zoom gigante para dentro da letra "I", revelando o site.
+  const open = () => {
+    document.body.classList.remove('is-loading');
+    document.body.classList.add('is-ready');
+    if (lenis) lenis.start();
+  };
   const finish = () => {
     loader.classList.add('done');
+    if (reduce) { open(); loader.hidden = true; return; }
     setTimeout(() => {
-      loader.classList.add('out');
-      document.body.classList.remove('is-loading');
-      document.body.classList.add('is-ready');
-      if (lenis) lenis.start();
-      setTimeout(() => { loader.hidden = true; }, 1400);
-    }, reduce ? 0 : 380);
+      const logo = $('.loader-logo', loader);
+      const fill = $('#loaderFill');
+      const lr = logo.getBoundingClientRect();
+      const range = document.createRange();
+      range.setStart(fill.firstChild, 4); range.setEnd(fill.firstChild, 5); // "I" de GABRIEL
+      const ir = range.getBoundingClientRect();
+      const ox = ir.left + ir.width / 2 - lr.left;
+      const oy = ir.top + ir.height * 0.52 - lr.top;
+      const stem = Math.max(ir.width * 0.42, 4);
+      logo.style.transformOrigin = `${ox}px ${oy}px`;
+      loader.style.setProperty('--zoom', Math.ceil((Math.max(innerWidth, innerHeight) * 2.4) / stem));
+      loader.classList.add('reveal');
+      open();
+      setTimeout(() => loader.classList.add('gone'), 1900);
+      setTimeout(() => { loader.hidden = true; }, 2500);
+    }, 650);
   };
   const tickLoader = (now) => {
     const time = clamp01((now - t0) / MIN);

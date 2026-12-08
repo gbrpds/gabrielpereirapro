@@ -19,7 +19,7 @@
     <div class="loader-glow"></div>
     <div class="loader-logo">
       <span class="loader-base">GABRIEL<sup>©</sup></span>
-      <span class="loader-fill">GABRIEL<sup>©</sup></span>
+      <span class="loader-fill" id="loaderFill">GABRIEL<sup>©</sup></span>
     </div>
     <div class="loader-meta">
       <span>Editor de vídeo · Motion · Design</span>
@@ -62,15 +62,23 @@
 
     <!-- ═══════════ 01 · HERO ═══════════ -->
     <section class="hero" id="inicio">
-      <div class="hero-media" aria-hidden="true">
-        <div class="hero-media-inner">
-          <img id="heroImg" src="assets/img/gabriel-hero.webp" srcset="assets/img/gabriel-hero-sm.webp 1000w, assets/img/gabriel-hero.webp 2000w" sizes="100vw" alt="">
-        </div>
+      <!-- Fundo: foto original (reserva) + shader animado por cima -->
+      <div class="hero-bg" aria-hidden="true">
+        <img class="hero-bg-photo" src="assets/img/gabriel-hero.webp" srcset="assets/img/gabriel-hero-sm.webp 1000w, assets/img/gabriel-hero.webp 2000w" sizes="100vw" alt="">
+        <canvas class="hero-canvas" id="heroCanvas"></canvas>
       </div>
-      <div class="hero-leaks" aria-hidden="true">
+      <div class="hero-leaks hero-leaks--back" aria-hidden="true">
         <i class="leak leak-1"></i>
         <i class="leak leak-2"></i>
         <i class="leak leak-3"></i>
+      </div>
+      <!-- Você, recortado, em outra camada de profundidade -->
+      <div class="hero-media" aria-hidden="true">
+        <div class="hero-media-inner">
+          <img id="heroImg" src="assets/img/gabriel-cutout.webp" srcset="assets/img/gabriel-cutout-sm.webp 1000w, assets/img/gabriel-cutout.webp 2000w" sizes="100vw" alt="">
+        </div>
+      </div>
+      <div class="hero-leaks hero-leaks--front" aria-hidden="true">
         <i class="leak leak-streak"></i>
         <i class="leak-light"></i>
       </div>
@@ -80,7 +88,7 @@
       <div class="hero-inner">
         <div class="hero-top">
           <p class="eyebrow h-in" style="--d:.15s">Editor de vídeo · Motion · Design</p>
-          <h1 class="hero-title" data-chars="0.25">Conteúdo que<br>prende. Design<br>que <em>vende.</em></h1>
+          <h1 class="hero-title" data-chars="0.25">Conteúdo que<br>prende. Design<br>que <em>vende</em></h1>
           <p class="hero-sub h-in" style="--d:.85s">Do primeiro frame ao clique final, eu crio vídeos e peças que fazem sua marca ser lembrada.</p>
           <div class="hero-actions h-in" style="--d:1s">
             <a href="#contato" class="btn btn-light">Solicitar orçamento <span class="btn-ico btn-ico--accent"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5 4h7v7"/></svg></span></a>
@@ -296,5 +304,6 @@
   <script src="js/vendor/lenis.min.js"></script>
   <script src="js/projects.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/hero-bg.js"></script>
 </body>
 </html>
