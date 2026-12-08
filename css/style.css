@@ -982,3 +982,5 @@ a.work { color: inherit; }
   .case-back { position: relative; top: auto; left: auto; align-self: flex-start; margin: 0 0 28px calc(var(--pad) - 12px); }
   .case-hero { justify-content: flex-start; padding-top: calc(var(--nav-h) + 16px); }
 }
+.section-lead--just { text-align: justify; hyphens: auto; }
+.others { margin-top: 24px; }

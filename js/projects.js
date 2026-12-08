@@ -39,7 +39,7 @@ window.CLIENTS = [
   {
     slug: 'byd',
     name: 'BYD',
-    niche: 'Automotivo · Veículos elétricos',
+    niche: 'Automotivo · Marca de Carros',
     category: 'Edição de vídeos & Motion',
     year: '2025',
     featured: true,
@@ -67,7 +67,7 @@ window.CLIENTS = [
   {
     slug: 'denza',
     name: 'Denza',
-    niche: 'Automotivo · Premium',
+    niche: 'Automotivo · Marca de Carros',
     category: 'Edição de vídeos & Design gráfico',
     year: '2025',
     featured: true,

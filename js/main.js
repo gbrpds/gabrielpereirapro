@@ -12,7 +12,6 @@
   const clients = window.CLIENTS || [];
   const featured = clients.filter((c) => c.featured);
   const others = clients.filter((c) => !c.featured);
-  const matCount = (c) => (c.reels?.length || 0) + (c.videos?.length || 0) + (c.designs?.length || 0);
   const caseUrl = (c) => `projeto.html?c=${encodeURIComponent(c.slug)}`;
 
   const featEl = $('#featured');
@@ -25,13 +24,10 @@
         <div class="feat-media">${media}${c.logo ? `<img class="feat-logo" src="${esc(c.logo)}" alt="">` : ''}</div>
         <div class="feat-info">
           <div class="feat-l">
-            <span class="feat-kicker">${pad(i + 1)} · Case em destaque</span>
             <h3 class="feat-name">${esc(c.name)}</h3>
             <p class="feat-niche">${esc(c.niche || '')}</p>
           </div>
           <div class="feat-r">
-            <span class="chip">${esc(c.category || '')}</span>
-            <span class="chip chip--accent">${pad(matCount(c))} materiais</span>
             <span class="btn btn-light btn-sm">Ver case <span class="btn-ico btn-ico--accent">${ARROW}</span></span>
           </div>
         </div>
