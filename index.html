@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gabriel Pereira · Editor de vídeo & Designer</title>
+  <meta name="description" content="Edição de vídeo, motion design, design gráfico e landing pages para marcas e criadores que querem ser lembrados.">
+  <meta name="theme-color" content="#080808">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/img/gabriel-hero.webp">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <!-- ═══════════ NAV ═══════════ -->
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#inicio" class="nav-logo">GABRIEL<sup>©</sup></a>
+
+      <nav class="nav-pills glass" aria-label="Principal">
+        <a href="#inicio" class="nav-pill is-active" data-nav="inicio">Início</a>
+        <a href="#portfolio" class="nav-pill" data-nav="portfolio">Portfólio</a>
+        <a href="#servicos" class="nav-pill" data-nav="servicos">Serviços</a>
+        <a href="#sobre" class="nav-pill" data-nav="sobre">Sobre</a>
+      </nav>
+
+      <div class="nav-right">
+        <span class="nav-status glass"><i class="dot"></i>Agenda aberta</span>
+        <a href="#contato" class="btn btn-light btn-sm">Contato <span class="btn-ico"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5 4h7v7"/></svg></span></a>
+        <button class="nav-burger glass" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <a href="#inicio">Início</a>
+    <a href="#portfolio">Portfólio</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#contato">Contato</a>
+  </div>
+
+  <main>
+
+    <!-- ═══════════ 01 · HERO ═══════════ -->
+    <section class="hero" id="inicio">
+      <div class="hero-media" aria-hidden="true">
+        <img src="assets/img/gabriel-hero.webp" srcset="assets/img/gabriel-hero-sm.webp 1000w, assets/img/gabriel-hero.webp 2000w" sizes="100vw" alt="">
+      </div>
+      <div class="hero-shade" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <div class="hero-top" data-reveal>
+          <p class="eyebrow"><span class="eyebrow-line"></span>Editor de vídeo · Motion · Design</p>
+          <h1 class="hero-title">Conteúdo que<br>prende. Design<br>que <em>vende.</em></h1>
+          <p class="hero-sub">Do primeiro frame ao clique final, eu crio vídeos e peças que fazem sua marca ser lembrada.</p>
+          <div class="hero-actions">
+            <a href="#contato" class="btn btn-light">Solicitar orçamento <span class="btn-ico btn-ico--accent"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5 4h7v7"/></svg></span></a>
+            <a href="#portfolio" class="btn btn-ghost">Ver portfólio</a>
+          </div>
+        </div>
+
+        <div class="hero-bottom" data-reveal>
+          <h2 class="hero-mark">GABRIEL<br>PEREIRA</h2>
+          <p class="hero-note">Sem templates. Cada projeto nasce da essência da sua marca, pensado para criar uma presença impossível de confundir.</p>
+        </div>
+      </div>
+
+      <a href="#portfolio" class="hero-scroll" aria-label="Rolar para o portfólio">
+        <span>Role</span><i></i>
+      </a>
+    </section>
+
+    <!-- ═══════════ 02 · PORTFÓLIO ═══════════ -->
+    <section class="section portfolio" id="portfolio">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div class="section-head-l">
+            <span class="kicker"><svg viewBox="0 0 16 16" class="kicker-ico"><path d="M8 1 15 8 8 15 1 8Z"/></svg>Portfólio</span>
+            <h2 class="section-title">Projetos por <em>cliente</em></h2>
+          </div>
+          <p class="section-lead">Marcas e criadores que confiaram no meu trabalho, dos maiores parceiros aos projetos mais recentes.</p>
+        </div>
+
+        <div class="client-tabs" id="clientTabs" data-reveal></div>
+        <div class="clients" id="clients"></div>
+      </div>
+    </section>
+
+    <!-- ═══════════ 03 · SERVIÇOS ═══════════ -->
+    <section class="section services" id="servicos">
+      <div class="services-glow" aria-hidden="true"></div>
+      <div class="container services-grid">
+        <div class="services-aside" data-reveal>
+          <span class="kicker"><svg viewBox="0 0 16 16" class="kicker-ico"><path d="M8 1 15 8 8 15 1 8Z"/></svg>Serviços</span>
+          <h2 class="section-title">O que eu<br><em>faço</em> por você</h2>
+          <p class="section-lead">Um só parceiro para o vídeo, o design e a página que converte. Tudo com a mesma linguagem visual.</p>
+          <a href="#contato" class="btn btn-ghost">Montar um pacote <span class="btn-ico"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5 4h7v7"/></svg></span></a>
+        </div>
+
+        <ol class="service-list">
+          <li class="service" data-reveal>
+            <span class="service-num">01</span>
+            <div class="service-body">
+              <h3 class="service-name">Edição de Reels &amp; Shorts</h3>
+              <p class="service-desc">Conteúdo de formato curto otimizado para engajamento máximo em Instagram, TikTok e YouTube Shorts.</p>
+              <ul class="service-tags"><li>Ganchos</li><li>Legendas animadas</li><li>Sound design</li></ul>
+            </div>
+            <span class="service-arrow"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
+          </li>
+          <li class="service" data-reveal>
+            <span class="service-num">02</span>
+            <div class="service-body">
+              <h3 class="service-name">YouTube &amp; Long-form</h3>
+              <p class="service-desc">Edição completa de vídeos longos: estrutura narrativa, cortes dinâmicos, b-roll e legendas animadas.</p>
+              <ul class="service-tags"><li>Roteiro de edição</li><li>B-roll</li><li>Retenção</li></ul>
+            </div>
+            <span class="service-arrow"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
+          </li>
+          <li class="service" data-reveal>
+            <span class="service-num">03</span>
+            <div class="service-body">
+              <h3 class="service-name">Motion Graphics &amp; VFX</h3>
+              <p class="service-desc">Animações e efeitos visuais que elevam a qualidade do conteúdo e reforçam a identidade da marca.</p>
+              <ul class="service-tags"><li>Vinhetas</li><li>Lower thirds</li><li>Tipografia cinética</li></ul>
+            </div>
+            <span class="service-arrow"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
+          </li>
+          <li class="service" data-reveal>
+            <span class="service-num">04</span>
+            <div class="service-body">
+              <h3 class="service-name">Design Gráfico</h3>
+              <p class="service-desc">Thumbnails, banners, artes para redes sociais e identidade visual para criadores e marcas digitais.</p>
+              <ul class="service-tags"><li>Thumbnails</li><li>Social media</li><li>Identidade</li></ul>
+            </div>
+            <span class="service-arrow"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
+          </li>
+          <li class="service" data-reveal>
+            <span class="service-num">05</span>
+            <div class="service-body">
+              <h3 class="service-name">Criação de Landing Pages</h3>
+              <p class="service-desc">Páginas de alta conversão com design minimalista, animações fluidas e foco total na experiência do usuário.</p>
+              <ul class="service-tags"><li>UI/UX</li><li>Copy visual</li><li>Responsivo</li></ul>
+            </div>
+            <span class="service-arrow"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5 4h7v7"/></svg></span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ═══════════ 04 · SOBRE ═══════════ -->
+    <section class="about" id="sobre">
+      <div class="about-bg" aria-hidden="true"></div>
+      <div class="about-noise" aria-hidden="true"></div>
+
+      <div class="container about-inner">
+        <div class="about-head" data-reveal>
+          <span class="kicker"><svg viewBox="0 0 16 16" class="kicker-ico"><path d="M8 1 15 8 8 15 1 8Z"/></svg>Sobre mim</span>
+          <p class="about-statement">Eu sou o <strong>Gabriel Pereira</strong>, editor de vídeo e designer. Corto com precisão, desenho com intenção e entrego <span>uma marca que fala alto enquanto o processo fica leve pra você.</span></p>
+        </div>
+
+        <div class="about-cards">
+          <article class="gcard" data-reveal>
+            <span class="gcard-label"><svg viewBox="0 0 16 16"><path d="M8 2v12M2 8h12"/></svg>01 Edição</span>
+            <div class="gcard-visual">
+              <div class="mock-tracks">
+                <span style="--w:78%;--x:4%"></span>
+                <span style="--w:70%;--x:14%"></span>
+                <span style="--w:60%;--x:26%"></span>
+              </div>
+            </div>
+            <h3 class="gcard-title">Ritmo que segura</h3>
+            <p class="gcard-text">Cada corte tem um motivo. Estrutura pensada para prender a atenção do primeiro ao último segundo.</p>
+          </article>
+
+          <article class="gcard" data-reveal>
+            <span class="gcard-label"><svg viewBox="0 0 16 16"><rect x="3" y="3" width="10" height="10"/></svg>02 Motion</span>
+            <div class="gcard-visual">
+              <div class="mock-orb">
+                <i class="orb-dot orb-dot--l2"></i><i class="orb-dot orb-dot--l1"></i>
+                <span class="orb-core"><b></b><b></b><b></b><b></b></span>
+                <i class="orb-dot orb-dot--r1"></i><i class="orb-dot orb-dot--r2"></i>
+              </div>
+            </div>
+            <h3 class="gcard-title">Movimento com identidade</h3>
+            <p class="gcard-text">Animações e efeitos sincronizados com o som, reforçando a assinatura visual da sua marca.</p>
+          </article>
+
+          <article class="gcard" data-reveal>
+            <span class="gcard-label"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3 3 13"/></svg>03 Design</span>
+            <div class="gcard-visual">
+              <div class="mock-timeline">
+                <span class="tc">0:00</span>
+                <span class="bars"></span>
+                <span class="tc">0:30</span>
+              </div>
+            </div>
+            <h3 class="gcard-title">Do vídeo à página</h3>
+            <p class="gcard-text">Thumbnails, artes e landing pages com a mesma linguagem: tudo conversa, tudo converte.</p>
+          </article>
+        </div>
+
+        <div class="about-meta" data-reveal>
+          <div class="meta-item"><span class="meta-k">Base</span><span class="meta-v">Brasil · atendimento remoto</span></div>
+          <div class="meta-item"><span class="meta-k">Ferramentas</span><span class="meta-v">Premiere · After Effects · Photoshop · Figma</span></div>
+          <div class="meta-item"><span class="meta-k">Idiomas</span><span class="meta-v">Português · English</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ 05 · CTA + RODAPÉ ═══════════ -->
+    <section class="cta" id="contato">
+      <div class="cta-bg" aria-hidden="true"></div>
+      <div class="cta-noise" aria-hidden="true"></div>
+      <div class="cta-word" aria-hidden="true">GABRIEL©</div>
+
+      <div class="container cta-inner">
+        <div class="cta-head" data-reveal>
+          <h2 class="cta-title">Vamos criar algo<br>que <em>ninguém esquece.</em></h2>
+          <a href="https://wa.me/5500000000000" target="_blank" rel="noopener" class="btn btn-dark">Iniciar um projeto <span class="btn-ico btn-ico--accent"><svg viewBox="0 0 16 16"><path d="M4 12 12 4M5 4h7v7"/></svg></span></a>
+        </div>
+
+        <footer class="footer glass-dark" data-reveal>
+          <div class="footer-cols">
+            <div class="footer-brand">
+              <a href="#inicio" class="footer-logo">GABRIEL<sup>©</sup></a>
+              <p>Editor de vídeo e designer. Conteúdo, motion e páginas para marcas feitas para permanecer.</p>
+              <span class="nav-status nav-status--flat"><i class="dot"></i>Agenda aberta para novos projetos</span>
+            </div>
+            <div class="footer-col">
+              <h4>Serviços</h4>
+              <a href="#servicos">Reels &amp; Shorts</a>
+              <a href="#servicos">YouTube &amp; Long-form</a>
+              <a href="#servicos">Motion &amp; VFX</a>
+              <a href="#servicos">Design gráfico</a>
+              <a href="#servicos">Landing pages</a>
+            </div>
+            <div class="footer-col">
+              <h4>Navegação</h4>
+              <a href="#inicio">Início</a>
+              <a href="#portfolio">Portfólio</a>
+              <a href="#servicos">Serviços</a>
+              <a href="#sobre">Sobre</a>
+            </div>
+            <div class="footer-col">
+              <h4>Contato</h4>
+              <a href="https://wa.me/5500000000000" target="_blank" rel="noopener">WhatsApp</a>
+              <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a>
+              <a href="https://youtube.com/" target="_blank" rel="noopener">YouTube</a>
+              <a href="mailto:contato@seudominio.com">E-mail</a>
+            </div>
+          </div>
+          <div class="footer-bottom">
+            <span>© <span id="year">2026</span> Gabriel Pereira. Todos os direitos reservados.</span>
+            <a href="#inicio" class="footer-top">Voltar ao topo <svg viewBox="0 0 16 16"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg></a>
+          </div>
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Player (YouTube) -->
+  <div class="player" id="player" aria-hidden="true">
+    <div class="player-box">
+      <button class="player-close" aria-label="Fechar"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
+      <div class="player-frame" id="playerFrame"></div>
+    </div>
+  </div>
+
+  <script src="js/projects.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
