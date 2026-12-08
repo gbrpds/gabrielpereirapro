@@ -37,7 +37,7 @@
 
 /* Endereço da pasta dos banners no Vercel Blob (termina com /).
    Copie a URL de um arquivo no painel e cole aqui só até a pasta. */
-const BLOB_BASE = '';
+const BLOB_BASE = 'https://f3gzxpxkha1lzepc.public.blob.vercel-storage.com/Banners%20Clientes/';
 function blobUrl(file) { return BLOB_BASE ? BLOB_BASE + encodeURIComponent(file) : ''; }
 
 window.CLIENTS = [
