@@ -1,10 +1,7 @@
 /* ═══════════════════════════════════════════════════════════
-   SONS DO SITE · leve: sons digitais gerados na hora (0 KB)
-   e wooshes opcionais em arquivo (assets/sfx/).
-
-   Para usar seus próprios sons, coloque arquivos com estes nomes
-   em assets/sfx/ e liste-os em FILES abaixo. Se o arquivo não
-   existir, o site usa o som gerado no lugar.
+   SONS DO SITE · arquivos curtos em assets/sfx/ (~150 KB no total)
+   Se algum arquivo faltar, o site gera um som parecido na hora.
+   Para trocar um som, substitua o MP3 mantendo o nome.
 
    Os navegadores só liberam som depois do primeiro clique, toque
    ou tecla. Até lá, nada toca (isso vale para qualquer site).
@@ -13,13 +10,20 @@
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return;
 
-  // Arquivos opcionais (deixe vazio para usar só os sons gerados)
+  // Sons em arquivo (cortados do pack de SFX, MP3 mono leve).
+  // Os da abertura carregam primeiro; os outros depois que a página abre.
   const FILES = {
-    // whoosh: 'assets/sfx/whoosh.mp3',
-    // swoosh: 'assets/sfx/swoosh.mp3',
-    // rise:   'assets/sfx/rise.mp3',
-    // hit:    'assets/sfx/hit.mp3',
+    rise:   'assets/sfx/rise.mp3',    // Riser 2: logo enchendo
+    count:  'assets/sfx/count.mp3',   // Digital Counting: contador 000 → 100
+    swish:  'assets/sfx/swish.mp3',   // Epic Swishes: zoom da abertura
+    hit:    'assets/sfx/hit.mp3',     // Impact Bass: fim da abertura
+    tick:   'assets/sfx/tick.mp3',    // Keyboard: mouse sobre botões e cards
+    click:  'assets/sfx/click.mp3',   // Camera Flash: clique
+    whoosh: 'assets/sfx/whoosh.mp3',  // Click Whoosh: abrir um case
+    sub:    'assets/sfx/sub.mp3',     // Long Sub: chegada nas seções
+    streak: 'assets/sfx/streak.mp3',  // Long Whoosh: brilho sobre a foto
   };
+  const FIRST = ['rise', 'count', 'swish', 'hit'];
 
   const KEY = 'sfx';
   let on = localStorage.getItem(KEY) !== 'off'; // ligado por padrão
@@ -41,14 +45,19 @@
   })();
 
   const buffers = {};
-  let filesLoaded = false;
-  const loadFiles = () => {
-    if (filesLoaded) return; filesLoaded = true;
-    Object.entries(FILES).forEach(([k, url]) => {
-      fetch(url).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject()))
-        .then((a) => ctx.decodeAudioData(a)).then((b) => { buffers[k] = b; }).catch(() => {});
-    });
+  const fetched = {};
+  const load = (k) => {
+    if (fetched[k] || !FILES[k]) return; fetched[k] = true;
+    fetch(FILES[k], { priority: 'low' }).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject()))
+      // decodeAudioData no formato antigo (callback) funciona também no Safari
+      .then((a) => new Promise((ok, no) => ctx.decodeAudioData(a, ok, no)))
+      .then((b) => { buffers[k] = b; }).catch(() => {});
   };
+  const loadFiles = () => Object.keys(FILES).forEach(load);
+  if (on) {
+    FIRST.forEach(load);
+    if (document.readyState === 'complete') loadFiles(); else addEventListener('load', () => setTimeout(loadFiles, 300));
+  }
 
   const playFile = (k, vol = 1) => {
     const b = buffers[k]; if (!b) return false;
@@ -132,14 +141,20 @@
 
   // API usada pelas páginas
   const SFX = {
-    hover() { if (ready() && throttle('hover', 70)) tick(2200 + Math.random() * 500); },
-    click() { if (ready() && throttle('click', 60)) blip(); },
-    whoosh() { if (ready() && throttle('whoosh', 250) && !playFile('whoosh', 0.8)) whoosh(); },
-    swoosh() { if (ready() && throttle('swoosh', 400) && !playFile('swoosh', 0.6)) whoosh({ dur: 1.3, from: 180, peak: 1400, to: 260, vol: 0.22, at: 0.55, q: 0.9 }); },
-    // brilho passando sobre a foto: longo, suave, da esquerda para a direita
-    streak() { if (ready() && !playFile('swoosh', 0.45)) whoosh({ dur: 2.6, from: 220, peak: 1800, to: 300, vol: 0.16, at: 0.5, pan: [-0.8, 0.8], q: 0.7 }); },
-    rise(d) { if (ready() && !playFile('rise', 0.7)) rise(d); },
-    hit() { if (ready() && !playFile('hit', 0.8)) hit(); },
+    hover() { if (ready() && throttle('hover', 70) && !playFile('tick', 0.22)) tick(2200 + Math.random() * 500); },
+    click() { if (ready() && throttle('click', 60) && !playFile('click', 0.35)) blip(); },
+    whoosh() { if (ready() && throttle('whoosh', 250) && !playFile('whoosh', 0.7)) whoosh(); },
+    swoosh() { if (ready() && throttle('swoosh', 1200) && !playFile('sub', 0.5)) whoosh({ dur: 1.3, from: 180, peak: 1400, to: 260, vol: 0.22, at: 0.55, q: 0.9 }); },
+    // brilho passando sobre a foto: longo, suave
+    streak() { if (ready() && !playFile('streak', 0.32)) whoosh({ dur: 2.6, from: 220, peak: 1800, to: 300, vol: 0.16, at: 0.5, pan: [-0.8, 0.8], q: 0.7 }); },
+    // se o arquivo ainda não chegou, espera um pouco antes de usar o som gerado
+    rise(d, n = 0) {
+      if (!ready()) return;
+      if (!buffers.rise && n < 4) { setTimeout(() => SFX.rise(d - 0.12, n + 1), 120); return; }
+      playFile('count', 0.18); if (!playFile('rise', 0.55)) rise(Math.max(d, 0.6));
+    },
+    swish() { if (ready() && !playFile('swish', 0.7)) whoosh(); },
+    hit() { if (ready() && !playFile('hit', 0.75)) hit(); },
     get running() { return ready(); },
   };
   window.SFX = SFX;
@@ -166,7 +181,7 @@
     on = !on;
     localStorage.setItem(KEY, on ? 'on' : 'off');
     master.gain.setTargetAtTime(on ? 0.5 : 0, ctx.currentTime, 0.05);
-    if (on) ctx.resume().then(() => { loadFiles(); blip(); });
+    if (on) ctx.resume().then(() => { loadFiles(); SFX.click(); });
     paint();
   }));
   paint();
@@ -208,7 +223,7 @@
     const sync = () => setTimeout(() => {
       const hp = (window.heroState && window.heroState.hp) || 0;
       if (hp < 0.6 && !document.body.classList.contains('is-loading')) SFX.streak();
-    }, 1500);
+    }, 1800);
     streak.addEventListener('animationstart', sync);
     streak.addEventListener('animationiteration', sync);
   }
