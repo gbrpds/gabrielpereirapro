@@ -1,0 +1,7 @@
+Coloque aqui seus sound effects (MP3 curto, 128 kbps, mono, até ~2 s):
+  whoosh.mp3  -> abrir um case / zoom da abertura
+  swoosh.mp3  -> transições de seção e brilho sobre a foto
+  rise.mp3    -> subida durante o carregamento
+  hit.mp3     -> impacto no fim da abertura
+Depois ative cada um em FILES, no topo de js/sfx.js.
+Sem arquivo, o site usa sons gerados por código.

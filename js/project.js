@@ -226,6 +226,6 @@
   /* ── Entrada ─────────────────────────────────────────── */
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   scrollTo(0, 0);
-  requestAnimationFrame(() => document.body.classList.add('is-ready'));
+  requestAnimationFrame(() => { document.body.classList.add('is-ready'); if (window.SFX) SFX.swoosh(); });
   $('#year').textContent = new Date().getFullYear();
 })();
