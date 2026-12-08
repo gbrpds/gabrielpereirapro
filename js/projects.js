@@ -4,7 +4,7 @@
    A ordem aqui é a ordem no site.
 
    featured: true  → banner horizontal grande (cases principais)
-   sem featured    → card 3:4 na grade "Outros clientes"
+   sem featured    → card 3:4 na grade abaixo dos destaques
 
    Campos do cliente:
      slug      Identificador na URL: projeto.html?c=slug (sem espaços/acentos)
@@ -15,7 +15,7 @@
      tagline   Frase curta abaixo do nome, na página do case
      about     Texto "Sobre o projeto"
      tools     Ferramentas usadas
-     cover     Banner/foto do cliente. Ideal: 2400×1030 (21:9) para os
+     cover     Banner/foto do cliente. Ideal: 2520×1080 (21:9) para os
                destaques; 1200×1600 (3:4) para os demais. Sem imagem,
                aparece um degradê laranja com o nome.
      coverCard (opcional) Imagem 3:4 só para o card, se for diferente
@@ -35,6 +35,11 @@
      src       Imagem em alta (designs), abre ampliada
    ═══════════════════════════════════════════════════════════ */
 
+/* Endereço da pasta dos banners no Vercel Blob (termina com /).
+   Copie a URL de um arquivo no painel e cole aqui só até a pasta. */
+const BLOB_BASE = '';
+function blobUrl(file) { return BLOB_BASE ? BLOB_BASE + encodeURIComponent(file) : ''; }
+
 window.CLIENTS = [
   {
     slug: 'byd',
@@ -46,7 +51,7 @@ window.CLIENTS = [
     tagline: 'Conteúdo em vídeo para lançamentos, eventos e redes sociais da marca.',
     about: 'Edição de vídeos para as redes sociais e ações da marca, com foco em ritmo, clareza de produto e uma identidade visual consistente em cada entrega.',
     tools: ['Premiere Pro', 'After Effects', 'Photoshop'],
-    cover: '',
+    cover: blobUrl('Banner BYD.png'),
     logo: '',
     reels: [
       { title: 'Lançamento' },
@@ -74,7 +79,7 @@ window.CLIENTS = [
     tagline: 'Vídeos e peças com acabamento premium para uma marca de luxo.',
     about: 'Produção de vídeos e materiais gráficos para as redes da marca, traduzindo o posicionamento premium em cortes elegantes, tipografia e cor.',
     tools: ['Premiere Pro', 'After Effects', 'Photoshop'],
-    cover: '',
+    cover: blobUrl('Banner Denza.png'),
     logo: '',
     reels: [
       { title: 'Apresentação' },
@@ -92,45 +97,45 @@ window.CLIENTS = [
     ],
   },
   {
-    slug: 'cliente-01',
-    name: 'Cliente 01',
-    niche: 'Nicho do cliente',
+    slug: 'celo-brokers',
+    name: 'Celo Brokers',
+    niche: 'Mercado Imobiliário de Luxo & Alto Padrão',
     category: 'Edição de vídeos',
     year: '2025',
-    tagline: 'Frase curta sobre o trabalho com este cliente.',
-    about: 'Descreva aqui o que foi feito para este cliente: objetivo, formato e resultado.',
-    tools: ['Premiere Pro'],
-    cover: '',
+    tagline: 'Vídeos que apresentam imóveis de alto padrão com a sofisticação que o público exige.',
+    about: 'Edição de vídeos para apresentar empreendimentos e imóveis de luxo, com ritmo elegante, tratamento de cor e foco em gerar desejo e contato.',
+    tools: ['Premiere Pro', 'After Effects'],
+    cover: blobUrl('Banner Celo Brokers.png'),
     reels: [{ title: 'Reels 01' }, { title: 'Reels 02' }, { title: 'Reels 03' }, { title: 'Reels 04' }],
     videos: [],
     designs: [],
   },
   {
-    slug: 'cliente-02',
-    name: 'Cliente 02',
-    niche: 'Nicho do cliente',
-    category: 'Design gráfico',
+    slug: 'vida-italiana',
+    name: 'Vida Italiana na Prática',
+    niche: 'Mentoria de Imigração para Itália',
+    category: 'Edição de vídeos',
     year: '2025',
-    tagline: 'Frase curta sobre o trabalho com este cliente.',
-    about: 'Descreva aqui o que foi feito para este cliente: objetivo, formato e resultado.',
-    tools: ['Photoshop', 'Figma'],
-    cover: '',
-    reels: [],
+    tagline: 'Conteúdo que aproxima quem sonha em morar na Itália de uma mentoria de confiança.',
+    about: 'Edição de vídeos para as redes da mentoria, transformando informação sobre imigração em conteúdo claro, dinâmico e que gera autoridade.',
+    tools: ['Premiere Pro'],
+    cover: blobUrl('Banner Vida Italiana.webp'),
+    reels: [{ title: 'Reels 01' }, { title: 'Reels 02' }, { title: 'Reels 03' }],
     videos: [],
-    designs: [{ title: 'Arte 01' }, { title: 'Arte 02' }, { title: 'Arte 03' }],
+    designs: [],
   },
   {
-    slug: 'cliente-03',
-    name: 'Cliente 03',
-    niche: 'Nicho do cliente',
-    category: 'Edição de vídeos & Design',
-    year: '2024',
-    tagline: 'Frase curta sobre o trabalho com este cliente.',
-    about: 'Descreva aqui o que foi feito para este cliente: objetivo, formato e resultado.',
-    tools: ['Premiere Pro', 'Photoshop'],
-    cover: '',
-    reels: [{ title: 'Reels 01' }, { title: 'Reels 02' }],
-    videos: [{ title: 'Vídeo 01' }],
-    designs: [{ title: 'Arte 01' }],
+    slug: 'dr-felipe-massignant',
+    name: 'Dr. Felipe Massignant',
+    niche: 'Médico Cirurgião Plástico',
+    category: 'Edição de vídeos',
+    year: '2025',
+    tagline: 'Vídeos que transmitem segurança, técnica e proximidade com o paciente.',
+    about: 'Edição de vídeos para as redes do Dr. Felipe, com linguagem clara e acolhedora para apresentar procedimentos e fortalecer a autoridade médica.',
+    tools: ['Premiere Pro'],
+    cover: blobUrl('Banner Dr. Felipe Massignant.png'),
+    reels: [{ title: 'Reels 01' }, { title: 'Reels 02' }, { title: 'Reels 03' }],
+    videos: [],
+    designs: [],
   },
 ];
