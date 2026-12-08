@@ -35,10 +35,11 @@
      src       Imagem em alta (designs), abre ampliada
    ═══════════════════════════════════════════════════════════ */
 
-/* Endereço da pasta dos banners no Vercel Blob (termina com /).
-   Copie a URL de um arquivo no painel e cole aqui só até a pasta. */
-const BLOB_BASE = 'https://f3gzxpxkha1lzepc.public.blob.vercel-storage.com/Banners%20Clientes/';
-function blobUrl(file) { return BLOB_BASE ? BLOB_BASE + encodeURIComponent(file) : ''; }
+/* Pasta de materiais no Vercel Blob (termina com /). Use blobUrl('arquivo')
+   para vídeos e imagens que estiverem lá.
+   Os banners dos clientes ficam em assets/img/clientes (WebP leve). */
+const BLOB_BASE = 'https://f3gzxpxkha1lzepc.public.blob.vercel-storage.com/';
+function blobUrl(path) { return BLOB_BASE ? BLOB_BASE + path.split('/').map(encodeURIComponent).join('/') : ''; }
 
 window.CLIENTS = [
   {
@@ -51,7 +52,7 @@ window.CLIENTS = [
     tagline: 'Conteúdo em vídeo para lançamentos, eventos e redes sociais da marca.',
     about: 'Edição de vídeos para as redes sociais e ações da marca, com foco em ritmo, clareza de produto e uma identidade visual consistente em cada entrega.',
     tools: ['Premiere Pro', 'After Effects', 'Photoshop'],
-    cover: blobUrl('Banner BYD.png'),
+    cover: 'assets/img/clientes/byd.webp',
     logo: '',
     reels: [
       { title: 'Lançamento' },
@@ -79,7 +80,7 @@ window.CLIENTS = [
     tagline: 'Vídeos e peças com acabamento premium para uma marca de luxo.',
     about: 'Produção de vídeos e materiais gráficos para as redes da marca, traduzindo o posicionamento premium em cortes elegantes, tipografia e cor.',
     tools: ['Premiere Pro', 'After Effects', 'Photoshop'],
-    cover: blobUrl('Banner Denza.png'),
+    cover: 'assets/img/clientes/denza.webp',
     logo: '',
     reels: [
       { title: 'Apresentação' },
@@ -105,7 +106,7 @@ window.CLIENTS = [
     tagline: 'Vídeos que apresentam imóveis de alto padrão com a sofisticação que o público exige.',
     about: 'Edição de vídeos para apresentar empreendimentos e imóveis de luxo, com ritmo elegante, tratamento de cor e foco em gerar desejo e contato.',
     tools: ['Premiere Pro', 'After Effects'],
-    cover: blobUrl('Banner Celo Brokers.png'),
+    cover: 'assets/img/clientes/celo-brokers.webp',
     reels: [{ title: 'Reels 01' }, { title: 'Reels 02' }, { title: 'Reels 03' }, { title: 'Reels 04' }],
     videos: [],
     designs: [],
@@ -119,7 +120,7 @@ window.CLIENTS = [
     tagline: 'Conteúdo que aproxima quem sonha em morar na Itália de uma mentoria de confiança.',
     about: 'Edição de vídeos para as redes da mentoria, transformando informação sobre imigração em conteúdo claro, dinâmico e que gera autoridade.',
     tools: ['Premiere Pro'],
-    cover: blobUrl('Banner Vida Italiana.webp'),
+    cover: 'assets/img/clientes/vida-italiana.webp',
     reels: [{ title: 'Reels 01' }, { title: 'Reels 02' }, { title: 'Reels 03' }],
     videos: [],
     designs: [],
@@ -133,7 +134,7 @@ window.CLIENTS = [
     tagline: 'Vídeos que transmitem segurança, técnica e proximidade com o paciente.',
     about: 'Edição de vídeos para as redes do Dr. Felipe, com linguagem clara e acolhedora para apresentar procedimentos e fortalecer a autoridade médica.',
     tools: ['Premiere Pro'],
-    cover: blobUrl('Banner Dr. Felipe Massignant.png'),
+    cover: 'assets/img/clientes/dr-felipe-massignant.webp',
     reels: [{ title: 'Reels 01' }, { title: 'Reels 02' }, { title: 'Reels 03' }],
     videos: [],
     designs: [],
