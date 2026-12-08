@@ -6,7 +6,7 @@
    Campos do cliente:
      name      Nome do cliente (obrigatório)
      segment   Segmento / descrição curta
-     since     Ano ou período ("2024", "2023 — 2026")
+     since     Ano ou período ("2024", "2023 a 2026")
      projects  Lista de projetos
 
    Campos do projeto:
@@ -25,7 +25,7 @@ window.PORTFOLIO = [
   {
     name: 'Cliente 01',
     segment: 'Segmento do cliente',
-    since: '2025 — 2026',
+    since: '2025 a 2026',
     projects: [
       { title: 'Projeto em destaque', type: 'Reels', year: '2026' },
       { title: 'Campanha de lançamento', type: 'Motion', year: '2026' },
