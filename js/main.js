@@ -277,6 +277,8 @@
       hero.style.setProperty('--ly', ly.toFixed(1) + 'px');
     }
     hero.style.setProperty('--hp', hp.toFixed(4));
+    // fora da tela, o início some de vez: nada dele aparece por trás das outras seções
+    hero.style.visibility = hp >= 1 ? 'hidden' : '';
     // texto do início: só pixels inteiros, senão a fonte fica borrada
     hero.style.setProperty('--tx', Math.round(mx * 10) + 'px');
     hero.style.setProperty('--ty', Math.round(my * 7 - hp * innerHeight * 0.14) + 'px');

@@ -566,8 +566,9 @@ main > section:not(.hero) { position: relative; z-index: 2; }
   position: absolute; inset: -40px; z-index: -3;
   background:
     linear-gradient(180deg, var(--bg) 0%, rgba(7,6,5,0.35) 18%, rgba(7,6,5,0.35) 80%, var(--bg) 100%),
-    url('../assets/img/gabriel-blur.webp') 60% 35% / cover no-repeat;
-  filter: blur(36px) saturate(1.25) brightness(0.62);
+    /* Foto: Peter Stumpf (Unsplash, licença Unsplash), em tons de laranja */
+    url('../assets/img/about-editing.webp') 50% 50% / cover no-repeat;
+  filter: blur(3px) brightness(0.6) saturate(1.1);
 }
 .about::before {
   content: ''; position: absolute; inset: 0; z-index: -2;
