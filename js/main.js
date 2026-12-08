@@ -277,6 +277,9 @@
       hero.style.setProperty('--ly', ly.toFixed(1) + 'px');
     }
     hero.style.setProperty('--hp', hp.toFixed(4));
+    // texto do início: só pixels inteiros, senão a fonte fica borrada
+    hero.style.setProperty('--tx', Math.round(mx * 10) + 'px');
+    hero.style.setProperty('--ty', Math.round(my * 7 - hp * innerHeight * 0.14) + 'px');
     Object.assign(window.heroState, { mx, my, speed, hp });
 
     if (!reduce) {

@@ -9,8 +9,8 @@
   --bg-2: #0c0a09;
   --surface: #111010;
   --text: #f4f1ee;
-  --muted-lg: #9a948f;
-  --muted: #5a5551;
+  --muted-lg: #b4aea8;
+  --muted: #7d7772;
 
   /* Linhas */
   --border: rgba(255, 255, 255, 0.08);
@@ -63,6 +63,7 @@ html { scrollbar-width: thin; scrollbar-color: var(--accent) var(--bg); }
 body {
   background: var(--bg); color: var(--text); font-family: var(--font);
   font-size: 16px; line-height: 1.6; overflow-x: hidden;
+  text-rendering: optimizeLegibility; font-kerning: normal;
   -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
 }
 img, video { display: block; max-width: 100%; }
@@ -80,9 +81,8 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spa
 
 /* Grão global */
 .grain {
-  position: fixed; inset: -50%; z-index: 999; pointer-events: none;
-  background-image: var(--noise); background-size: 180px; opacity: 0.05;
-  animation: grain 1.2s steps(6) infinite;
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image: var(--noise); background-size: 180px; opacity: 0.04;
 }
 .cursor-glow {
   position: fixed; top: 0; left: 0; width: 760px; height: 760px; margin: -380px 0 0 -380px;
@@ -320,15 +320,15 @@ main > section:not(.hero) { position: relative; z-index: 2; }
 .hero-inner {
   position: relative; height: 100%; padding: calc(var(--nav-h) + clamp(32px, 7vh, 90px)) var(--pad) clamp(40px, 7vh, 72px);
   display: flex; flex-direction: column; justify-content: space-between;
-  transform: translate3d(calc(var(--mx) * 10px), calc(var(--my) * 7px + var(--hp) * -14vh), 0);
-  opacity: calc(1 - var(--hp) * 1.4); will-change: transform, opacity;
+  transform: translate(var(--tx, 0px), var(--ty, 0px));
+  opacity: calc(1 - var(--hp) * 1.4);
 }
 .hero-top { max-width: 640px; }
 .hero-title {
   margin: 20px 0 18px; font-family: var(--display); font-size: clamp(40px, 4.4vw, 68px); font-weight: 400;
   line-height: 0.92; letter-spacing: -0.012em; text-transform: uppercase;
   /* brilho com drop-shadow no título inteiro: não é cortado pela máscara das letras */
-  filter: drop-shadow(0 0 14px rgba(255,215,180,0.38)) drop-shadow(0 0 40px rgba(255,140,60,0.22));
+  filter: drop-shadow(0 0 28px rgba(255,190,140,0.28));
 }
 /* "vende": serifada gigante, sobe por cima da 2ª linha */
 .hero-title em {
@@ -336,7 +336,7 @@ main > section:not(.hero) { position: relative; z-index: 2; }
   font-family: var(--serif); font-style: italic; font-weight: 400; text-transform: none;
   font-size: 2.5em; line-height: 0.368; letter-spacing: -0.035em; margin-left: 0.02em;
   color: #ff7417;
-  text-shadow: 0 0 16px rgba(255,140,50,0.55), 0 6px 26px rgba(70,6,0,0.6), 0 0 70px rgba(120,15,0,0.45);
+  text-shadow: 0 4px 22px rgba(70,6,0,0.5), 0 0 60px rgba(255,110,30,0.35);
 }
 .hero-title em .wd { overflow: visible; padding: 0; margin: 0; }
 .hero-title em .ch {
@@ -346,11 +346,10 @@ main > section:not(.hero) { position: relative; z-index: 2; }
   transition-delay: calc(var(--base, 0s) + 0.55s + (var(--i) - 27) * 70ms);
 }
 .is-ready .hero-title em .ch { transform: none; filter: none; opacity: 1; }
-.hero-sub, .hero-note, .hero .eyebrow { text-shadow: 0 0 14px rgba(255,200,160,0.3); }
 .hero-sub { max-width: 280px; font-size: 15px; line-height: 1.6; color: rgba(255,255,255,0.86); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
 .hero-bottom { align-self: flex-end; text-align: right; max-width: 760px; }
-.hero-mark { filter: drop-shadow(0 0 18px rgba(255,210,170,0.35)) drop-shadow(0 0 50px rgba(255,130,50,0.22)); font-family: var(--display); font-size: clamp(56px, 7.2vw, 116px); font-weight: 400; line-height: 0.86; letter-spacing: -0.012em; }
+.hero-mark { filter: drop-shadow(0 0 30px rgba(255,190,140,0.28)); font-family: var(--display); font-size: clamp(56px, 7.2vw, 116px); font-weight: 400; line-height: 0.86; letter-spacing: -0.012em; }
 .hero-mark .ch, .hero-mark:not(.is-split) {
   background: linear-gradient(180deg, #fff 30%, rgba(255,226,200,0.82) 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
