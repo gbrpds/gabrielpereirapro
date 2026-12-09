@@ -15,21 +15,19 @@
   const FILES = {
     rise:   'assets/sfx/rise.mp3',    // Riser 2: logo enchendo
     count:  'assets/sfx/count.mp3',   // Digital Counting: contador 000 → 100
-    swish:  'assets/sfx/swish.mp3',   // Epic Swishes: zoom da abertura
     hit:    'assets/sfx/hit.mp3',     // Impact Bass: fim da abertura
     tick:   'assets/sfx/tick.mp3',    // Keyboard: mouse sobre botões e cards
     click:  'assets/sfx/click.mp3',   // Camera Flash: clique
-    whoosh: 'assets/sfx/whoosh.mp3',  // Click Whoosh: abrir um case
-    sub:    'assets/sfx/sub.mp3',     // Long Sub: chegada nas seções
-    streak: 'assets/sfx/streak.mp3',  // Long Whoosh: brilho sobre a foto
+    whoosh: 'assets/sfx/whoosh.mp3',  // Whoosh two: todos os wooshes
   };
-  const FIRST = ['rise', 'count', 'swish', 'hit'];
+  const FIRST = ['rise', 'count', 'whoosh', 'hit'];
 
   const KEY = 'sfx';
   let on = localStorage.getItem(KEY) !== 'off'; // ligado por padrão
   const ctx = new AC();
   const master = ctx.createGain();
-  master.gain.value = on ? 0.5 : 0;
+  const VOL = 0.3; // volume geral dos efeitos
+  master.gain.value = on ? VOL : 0;
   // compressor leve: nada estoura mesmo com vários sons juntos
   const comp = ctx.createDynamicsCompressor();
   comp.threshold.value = -18; comp.ratio.value = 4;
@@ -144,16 +142,16 @@
     hover() { if (ready() && throttle('hover', 70) && !playFile('tick', 0.22)) tick(2200 + Math.random() * 500); },
     click() { if (ready() && throttle('click', 60) && !playFile('click', 0.35)) blip(); },
     whoosh() { if (ready() && throttle('whoosh', 250) && !playFile('whoosh', 0.7)) whoosh(); },
-    swoosh() { if (ready() && throttle('swoosh', 1200) && !playFile('sub', 0.5)) whoosh({ dur: 1.3, from: 180, peak: 1400, to: 260, vol: 0.22, at: 0.55, q: 0.9 }); },
+    swoosh() { if (ready() && throttle('swoosh', 1200) && !playFile('whoosh', 0.35)) whoosh({ dur: 1.3, from: 180, peak: 1400, to: 260, vol: 0.22, at: 0.55, q: 0.9 }); },
     // brilho passando sobre a foto: longo, suave
-    streak() { if (ready() && !playFile('streak', 0.32)) whoosh({ dur: 2.6, from: 220, peak: 1800, to: 300, vol: 0.16, at: 0.5, pan: [-0.8, 0.8], q: 0.7 }); },
+    streak() { if (ready() && !playFile('whoosh', 0.4)) whoosh({ dur: 2.6, from: 220, peak: 1800, to: 300, vol: 0.16, at: 0.5, pan: [-0.8, 0.8], q: 0.7 }); },
     // se o arquivo ainda não chegou, espera um pouco antes de usar o som gerado
     rise(d, n = 0) {
       if (!ready()) return;
       if (!buffers.rise && n < 4) { setTimeout(() => SFX.rise(d - 0.12, n + 1), 120); return; }
       playFile('count', 0.18); if (!playFile('rise', 0.55)) rise(Math.max(d, 0.6));
     },
-    swish() { if (ready() && !playFile('swish', 0.7)) whoosh(); },
+    swish() { if (ready() && !playFile('whoosh', 0.75)) whoosh(); },
     hit() { if (ready() && !playFile('hit', 0.75)) hit(); },
     get running() { return ready(); },
   };
@@ -180,7 +178,7 @@
     e.stopPropagation();
     on = !on;
     localStorage.setItem(KEY, on ? 'on' : 'off');
-    master.gain.setTargetAtTime(on ? 0.5 : 0, ctx.currentTime, 0.05);
+    master.gain.setTargetAtTime(on ? VOL : 0, ctx.currentTime, 0.05);
     if (on) ctx.resume().then(() => { loadFiles(); SFX.click(); });
     paint();
   }));
@@ -223,7 +221,7 @@
     const sync = () => setTimeout(() => {
       const hp = (window.heroState && window.heroState.hp) || 0;
       if (hp < 0.6 && !document.body.classList.contains('is-loading')) SFX.streak();
-    }, 1800);
+    }, 2600);
     streak.addEventListener('animationstart', sync);
     streak.addEventListener('animationiteration', sync);
   }
