@@ -32,7 +32,8 @@
    Cada material:
      title     Título
      thumb     Capa (imagem)
-     youtube   ID do YouTube (ex.: "dQw4w9WgXcQ"), abre no player
+     youtube   Link do YouTube (cole o link inteiro, ex.: "https://youtu.be/abc123"),
+               abre no player do site. A capa vem do próprio YouTube.
      video     Arquivo .mp4 (toca prévia no hover e abre no player)
      src       Imagem em alta (designs), abre ampliada
    ═══════════════════════════════════════════════════════════ */

@@ -3,6 +3,11 @@
    Monta a página a partir de window.CLIENTS (js/projects.js).
    ═══════════════════════════════════════════════════════════ */
 (() => {
+  // Aceita o link do YouTube como vier (youtu.be, watch?v=, shorts, embed) ou só o código
+  const ytId = (v) => {
+    const m = String(v).trim().match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/);
+    return m ? m[1] : String(v).trim();
+  };
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const pad = (n) => String(n).padStart(2, '0');
@@ -48,6 +53,7 @@
     const items = c[s.key] || [];
     if (!items.length) return '';
     const cards = items.map((m, i) => {
+      if (m.youtube) m.youtube = ytId(m.youtube);
       const empty = !m.thumb && !m.src && !m.video && !m.youtube;
       const thumb = m.thumb || (s.image ? m.src : '') || (m.youtube ? `https://i.ytimg.com/vi/${encodeURIComponent(m.youtube)}/hqdefault.jpg` : '');
       const media = thumb
