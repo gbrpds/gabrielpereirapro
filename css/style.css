@@ -1008,13 +1008,3 @@ a.work { color: inherit; }
   .hero-top { max-width: 600px; }
 }
 
-/* Botão de som: barrinhas de equalizador (animam quando ligado) */
-.nav-sound { width: 40px; height: 40px; display: inline-flex; align-items: flex-end; justify-content: center; gap: 3px; padding: 0 0 13px; cursor: pointer; transition: background .3s; }
-.nav-sound:hover { background: rgba(255,255,255,0.12); }
-.nav-sound i { display: block; width: 2px; height: 14px; background: #fff; transform-origin: bottom; transform: scaleY(.18); transition: transform .4s var(--ease), background .3s; }
-.nav-sound.is-on i { background: var(--o-300); animation: eqbar 1s ease-in-out infinite; }
-.nav-sound.is-on i:nth-child(2) { animation-delay: -.3s; animation-duration: .8s; }
-.nav-sound.is-on i:nth-child(3) { animation-delay: -.6s; animation-duration: 1.2s; }
-.nav-sound.is-on i:nth-child(4) { animation-delay: -.15s; animation-duration: .9s; }
-@keyframes eqbar { 0%,100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
-@media (prefers-reduced-motion: reduce) { .nav-sound.is-on i { animation: none; transform: scaleY(.7); } }

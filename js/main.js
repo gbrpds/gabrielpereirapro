@@ -311,15 +311,12 @@
         loader.style.setProperty('--zoom', Math.min(Math.ceil((Math.max(innerWidth, innerHeight) * 2.4) / stem), 400));
       } catch (err) { console.warn(err); }
       loader.classList.add('reveal');
-      if (window.SFX) setTimeout(SFX.hit, 560);
       open();
       setTimeout(() => loader.classList.add('gone'), 950);
       setTimeout(() => { loader.hidden = true; }, 1250);
     }, 325);
   };
-  let riseStarted = false;
   const tickLoader = (now) => {
-    if (!riseStarted && window.SFX && SFX.running) { riseStarted = true; SFX.rise(Math.max(0.6, (MIN - (now - t0)) / 1000)); }
     const time = clamp01((now - t0) / MIN);
     const target = loaded ? time : Math.min(time, 0.86);
     p += (target - p) * 0.16;
