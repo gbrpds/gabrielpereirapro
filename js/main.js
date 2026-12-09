@@ -169,6 +169,31 @@
     else el.scrollIntoView({ behavior: 'smooth' });
   });
 
+  /* ── Serviços: acordeão horizontal ───────────────────── */
+  const svcs = $$('.svc');
+  if (svcs.length) {
+    const hover = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    let inView = false;
+    const sync = () => svcs.forEach((s) => {
+      const v = s.querySelector('video');
+      if (!v) return;
+      if (s.classList.contains('is-open') && inView && !reduce) { v.preload = 'auto'; v.play().catch(() => {}); }
+      else v.pause();
+    });
+    const open = (el) => {
+      if (el.classList.contains('is-open')) return;
+      svcs.forEach((s) => { const on = s === el; s.classList.toggle('is-open', on); s.setAttribute('aria-expanded', on); });
+      sync();
+    };
+    svcs.forEach((s) => {
+      if (hover) s.addEventListener('mouseenter', () => open(s));
+      s.addEventListener('click', () => open(s));
+      s.addEventListener('focus', () => open(s));
+      s.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(s); } });
+    });
+    new IntersectionObserver(([e]) => { inView = e.isIntersecting; sync(); }, { threshold: 0.25 }).observe($('.svc-row'));
+  }
+
   /* ── Hero interativo + transições por scroll ─────────── */
   const hero = $('#inicio');
   const about = $('#sobre');
