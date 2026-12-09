@@ -139,10 +139,10 @@
 
   // API usada pelas páginas
   const SFX = {
-    hover() { if (ready() && throttle('hover', 70) && !playFile('tick', 0.22)) tick(2200 + Math.random() * 500); },
+    hover() { if (ready() && throttle('hover', 70) && !playFile('tick', 0.06)) tick(2200 + Math.random() * 500, 0.02); },
     click() { if (ready() && throttle('click', 60) && !playFile('click', 0.35)) blip(); },
     whoosh() { if (ready() && throttle('whoosh', 250) && !playFile('whoosh', 0.7)) whoosh(); },
-    swoosh() { if (ready() && throttle('swoosh', 1200) && !playFile('whoosh', 0.35)) whoosh({ dur: 1.3, from: 180, peak: 1400, to: 260, vol: 0.22, at: 0.55, q: 0.9 }); },
+    swoosh() { if (ready() && throttle('swoosh', 800) && !playFile('whoosh', 0.6)) whoosh({ dur: 1.3, from: 180, peak: 1400, to: 260, vol: 0.22, at: 0.55, q: 0.9 }); },
     // brilho passando sobre a foto: longo, suave
     streak() { if (ready() && !playFile('whoosh', 0.4)) whoosh({ dur: 2.6, from: 220, peak: 1800, to: 300, vol: 0.16, at: 0.5, pan: [-0.8, 0.8], q: 0.7 }); },
     // se o arquivo ainda não chegou, espera um pouco antes de usar o som gerado
@@ -160,10 +160,10 @@
   /* ── Liberação do som (primeiro gesto) ─────────────────── */
   const unlock = () => {
     if (ctx.state !== 'running') ctx.resume().then(() => { loadFiles(); document.dispatchEvent(new Event('sfx:ready')); });
-    ['pointerdown', 'keydown', 'touchend'].forEach((e) => removeEventListener(e, unlock, true));
+    ['pointerdown', 'mousedown', 'pointerup', 'click', 'keydown', 'touchend'].forEach((e) => removeEventListener(e, unlock, true));
   };
   ctx.resume().then(() => { if (ctx.state === 'running') { loadFiles(); document.dispatchEvent(new Event('sfx:ready')); } }).catch(() => {});
-  ['pointerdown', 'keydown', 'touchend'].forEach((e) => addEventListener(e, unlock, true));
+  ['pointerdown', 'mousedown', 'pointerup', 'click', 'keydown', 'touchend'].forEach((e) => addEventListener(e, unlock, true));
   // aba em segundo plano: silencia
   document.addEventListener('visibilitychange', () => { if (document.hidden) ctx.suspend(); else if (on) ctx.resume(); });
 
@@ -199,30 +199,16 @@
   document.addEventListener('click', (e) => {
     const el = e.target.closest(SEL);
     if (!el || el.classList.contains('nav-sound')) return;
-    if (el.matches('a[data-case], a[href$=".html"], a[href*=".html#"], a[href*=".html?"]')) SFX.whoosh();
-    else if (el.matches('a[href^="#"]')) { SFX.click(); setTimeout(SFX.swoosh, 80); }
-    else SFX.click();
+    SFX.click();
   });
 
-  // Transições grandes de seção
-  const big = document.querySelectorAll('#sobre, #contato, #portfolio, #servicos, .case-materials');
-  if (big.length && 'IntersectionObserver' in window) {
-    const seen = new WeakSet();
-    const io = new IntersectionObserver((en) => en.forEach((x) => {
-      if (x.isIntersecting && !seen.has(x.target)) { seen.add(x.target); SFX.swoosh(); }
-      else if (!x.isIntersecting && x.boundingClientRect.top > 0) seen.delete(x.target);
-    }), { threshold: 0.18 });
-    big.forEach((el) => io.observe(el));
-  }
-
-  // Brilho passando sobre a foto do início: woosh sincronizado
-  const streak = document.querySelector('.leak-streak');
-  if (streak) {
-    const sync = () => setTimeout(() => {
-      const hp = (window.heroState && window.heroState.hp) || 0;
-      if (hp < 0.6 && !document.body.classList.contains('is-loading')) SFX.streak();
-    }, 2600);
-    streak.addEventListener('animationstart', sync);
-    streak.addEventListener('animationiteration', sync);
+  // Woosh só na passagem da seção 1 (início) para a 2 (portfólio), rolando para baixo
+  const port = document.getElementById('portfolio');
+  if (port && 'IntersectionObserver' in window) {
+    let armed = true;
+    new IntersectionObserver(([x]) => {
+      if (x.isIntersecting && armed && x.boundingClientRect.top > 0) { armed = false; SFX.swoosh(); }
+      else if (!x.isIntersecting && x.boundingClientRect.top > 0) armed = true; // voltou para o início
+    }, { threshold: 0.12 }).observe(port);
   }
 })();

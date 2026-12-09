@@ -311,7 +311,7 @@
         loader.style.setProperty('--zoom', Math.min(Math.ceil((Math.max(innerWidth, innerHeight) * 2.4) / stem), 400));
       } catch (err) { console.warn(err); }
       loader.classList.add('reveal');
-      if (window.SFX) { SFX.swish(); setTimeout(SFX.hit, 560); }
+      if (window.SFX) setTimeout(SFX.hit, 560);
       open();
       setTimeout(() => loader.classList.add('gone'), 950);
       setTimeout(() => { loader.hidden = true; }, 1250);
