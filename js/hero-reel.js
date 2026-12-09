@@ -58,7 +58,7 @@
   // Geometria: perímetro do anel = soma das larguras; raio sai dele
   let R = 0, P = 0, C = 0, LIMIT = 70;
   const layout = () => {
-    const H = root.clientHeight;
+    const H = root.clientHeight * 0.66;   // a área é maior que as telas: sobra espaço para o degradê
     const gap = H * 0.07;
     let total = 0;
     cards.forEach((c) => { c.w = c.o === 'h' ? H * 16 / 9 : H * 9 / 16; total += c.w + gap; });
