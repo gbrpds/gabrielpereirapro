@@ -34,7 +34,8 @@
      thumb     Capa (imagem)
      youtube   Link do YouTube (cole o link inteiro, ex.: "https://youtu.be/abc123"),
                abre no player do site. A capa vem do próprio YouTube.
-     video     Arquivo .mp4 (toca prévia no hover e abre no player)
+     video     Arquivo .mp4 (abre no player)
+     preview   (opcional) Trecho curto e mudo que toca no hover
      src       Imagem em alta (designs), abre ampliada
    ═══════════════════════════════════════════════════════════ */
 
@@ -151,7 +152,7 @@ window.CLIENTS = [
     tagline: 'Vídeos que explicam a abdominoplastia com clareza e transmitem confiança.',
     about: 'Edição de vídeos para as redes do Dr. Mauro, apresentando a especialidade em abdominoplastia com linguagem acessível, resultados e autoridade médica.',
     tools: ['Premiere Pro'],
-    cover: '',
+    cover: 'assets/img/clientes/dr-mauro-deus.webp',
     reels: [],
     videos: [],
     designs: [],

@@ -59,7 +59,9 @@
       const media = thumb
         ? `<img src="${esc(thumb)}" alt="${esc(m.title || '')}" loading="lazy">`
         : `<div class="work-ph ph-${(ph++ % 6) + 1}"></div>`;
-      const vid = m.video ? `<video src="${esc(m.video)}" muted loop playsinline preload="none"></video>` : '';
+      // prévia leve no hover (preview); sem ela, usa o próprio vídeo
+      const pv = m.preview || m.video;
+      const vid = pv ? `<video src="${esc(pv)}" muted loop playsinline preload="none"></video>` : '';
       const attrs = [
         m.youtube ? `data-youtube="${esc(m.youtube)}"` : '',
         m.video ? `data-video="${esc(m.video)}"` : '',
